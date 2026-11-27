@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+app/tests/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+.env
+Dockerfile
+requirements.txt.local

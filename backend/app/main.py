@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import os
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -39,6 +40,13 @@ async def unhandled_exception(request: Request, exc: Exception):  # pragma: no c
 def startup() -> None:
     init_db()
     seed_all()
+
+
+# Serverless runtimes may not fire ASGI startup events reliably on every cold
+# start. Seed explicitly at import time when running on Vercel so the first
+# request always finds a complete curriculum, paper and project database.
+if os.environ.get("VERCEL"):
+    startup()
 
 
 @app.get("/api/health", tags=["system"])
