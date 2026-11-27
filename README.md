@@ -6,6 +6,14 @@ The platform is built around a single rule: **no mastery without evidence**. Pas
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for system design and schema, [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md) for phased scope, and [DEVELOPMENT.md](DEVELOPMENT.md) for honest current status.
 
+## Live deployment
+
+- **Web app:** https://evals-rl-university-web.vercel.app
+- **API:** https://evals-rl-university-api.vercel.app (`/api/health`, `/docs`)
+- **Source:** https://github.com/import-dhruv/evals-rl-university
+
+Two Vercel projects are deployed from this one repo: `evals-rl-university-web` (Next.js, root directory `frontend`) and `evals-rl-university-api` (FastAPI on the Vercel Python runtime, root directory `backend`). See [DEPLOYMENT.md](DEPLOYMENT.md) for environment variables and the serverless persistence caveat.
+
 ## Quick start
 
 ```bash
