@@ -1,28 +1,40 @@
 """Pydantic request/response schemas."""
 from __future__ import annotations
 
+import re
 from typing import Any
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, Field, field_validator
 
-# EmailStr requires email-validator; fall back to plain str if unavailable.
-try:
-    from pydantic import EmailStr as _Email  # noqa: F401
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
-    EmailType = EmailStr
-except Exception:  # pragma: no cover
-    EmailType = str  # type: ignore[misc,assignment]
+
+def _validated_email(value: str) -> str:
+    value = value.strip().lower()
+    if not EMAIL_RE.match(value) or len(value) > 255:
+        raise ValueError("invalid email address")
+    return value
 
 
 class RegisterRequest(BaseModel):
-    email: EmailType
+    email: str = Field(min_length=3, max_length=255)
     password: str = Field(min_length=8, max_length=128)
     display_name: str = Field(min_length=1, max_length=120)
 
+    @field_validator("email")
+    @classmethod
+    def check_email(cls, v: str) -> str:
+        return _validated_email(v)
+
 
 class LoginRequest(BaseModel):
-    email: EmailType
+    email: str = Field(min_length=3, max_length=255)
     password: str
+
+    @field_validator("email")
+    @classmethod
+    def check_email(cls, v: str) -> str:
+        return _validated_email(v)
 
 
 class TokenResponse(BaseModel):
