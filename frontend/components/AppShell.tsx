@@ -39,10 +39,10 @@ const NAV = [
 ];
 
 function ThemeToggle() {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
   useEffect(() => {
     const stored = window.localStorage.getItem("eurl_theme");
-    const isDark = stored ? stored === "dark" : true;
+    const isDark = stored ? stored === "dark" : false;
     document.documentElement.classList.toggle("dark", isDark);
     setDark(isDark);
   }, []);

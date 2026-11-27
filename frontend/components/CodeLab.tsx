@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 
 const Editor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
-  loading: () => <div className="h-64 animate-pulse rounded bg-ink-950" />,
+  loading: () => <div className="h-64 animate-pulse rounded bg-muted/40" />,
 });
 
 export default function CodeLab({ exercise, lessonId, onEvidence }: {
@@ -44,14 +44,14 @@ export default function CodeLab({ exercise, lessonId, onEvidence }: {
 
   return (
     <section className="card overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-700 px-5 py-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3.5">
         <div>
           <div className="mb-1 flex flex-wrap items-center gap-2">
             <Badge variant="outline" className="font-mono uppercase tracking-widest">Coding exercise</Badge>
             <Badge variant="muted" className="capitalize">{exercise.difficulty}</Badge>
             <Badge variant="muted">{exercise.test_count} hidden tests</Badge>
           </div>
-          <h2 className="text-sm font-semibold text-slate-200">{exercise.title}</h2>
+          <h2 className="text-sm font-semibold text-foreground">{exercise.title}</h2>
         </div>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={() => { setCode(exercise.starter_code); setResult(null); }}>Reset</Button>
@@ -59,10 +59,10 @@ export default function CodeLab({ exercise, lessonId, onEvidence }: {
         </div>
       </div>
 
-      <div className="border-b border-ink-700 bg-ink-950 px-5 py-4 text-sm leading-6 text-slate-400">{exercise.prompt}</div>
+      <div className="border-b border-border bg-muted/40 px-5 py-4 text-sm leading-6 text-muted-foreground">{exercise.prompt}</div>
 
       <div className="grid lg:grid-cols-[1.5fr_1fr]">
-        <div className="border-b border-ink-700 lg:border-b-0 lg:border-r">
+        <div className="border-b border-border lg:border-b-0 lg:border-r">
           <Editor
             height="340px"
             defaultLanguage="python"
@@ -74,38 +74,38 @@ export default function CodeLab({ exercise, lessonId, onEvidence }: {
         </div>
         <div className="p-4">
           <div className="label mb-2">Test results</div>
-          {!result && !error && <p className="text-xs text-slate-600">Run the tests to see per-case results. Hidden test code is never returned to the browser.</p>}
-          {error && <p className="text-xs text-accent-red">{error}</p>}
+          {!result && !error && <p className="text-xs text-muted-foreground">Run the tests to see per-case results. Hidden test code is never returned to the browser.</p>}
+          {error && <p className="text-xs text-destructive">{error}</p>}
           {result && (
             <div className="space-y-2">
-              <div className={`rounded-md border px-3 py-2 text-sm ${result.passed ? "border-accent-green/30 bg-accent-green/5 text-accent-green" : "border-accent-red/30 bg-accent-red/5 text-accent-red"}`}>
+              <div className={`rounded-md border px-3 py-2 text-sm ${result.passed ? "border-foreground/30 bg-muted text-foreground" : "border-destructive/40 bg-destructive/10 text-destructive"}`}>
                 {result.passed ? "All hidden tests passed — evidence recorded." : "Tests failed. Inspect the cases below."}
               </div>
-              {result.error && <pre className="max-h-32 overflow-auto rounded bg-ink-950 p-2 font-mono text-[11px] text-accent-red">{result.error}</pre>}
+              {result.error && <pre className="max-h-32 overflow-auto rounded bg-muted/40 p-2 font-mono text-[11px] text-destructive">{result.error}</pre>}
               {result.results?.map((t: any, i: number) => (
-                <div key={i} className="flex gap-2 rounded bg-ink-950 px-2.5 py-1.5 font-mono text-[11px]">
-                  <span className={t.passed ? "text-accent-green" : "text-accent-red"}>{t.passed ? "✓" : "✗"}</span>
-                  <span className="text-slate-300">{t.name}</span>
-                  {t.error && <span className="truncate text-slate-500">{t.error}</span>}
+                <div key={i} className="flex gap-2 rounded bg-muted/40 px-2.5 py-1.5 font-mono text-[11px]">
+                  <span className={t.passed ? "text-foreground" : "text-destructive"}>{t.passed ? "✓" : "✗"}</span>
+                  <span className="text-foreground">{t.name}</span>
+                  {t.error && <span className="truncate text-foreground0">{t.error}</span>}
                 </div>
               ))}
-              {result.stdout && <pre className="max-h-32 overflow-auto rounded bg-ink-950 p-2 font-mono text-[11px] text-slate-400">{result.stdout}</pre>}
+              {result.stdout && <pre className="max-h-32 overflow-auto rounded bg-muted/40 p-2 font-mono text-[11px] text-muted-foreground">{result.stdout}</pre>}
             </div>
           )}
-          <div className="mt-4 border-t border-ink-800 pt-3">
+          <div className="mt-4 border-t border-border pt-3">
             <Button variant="ghost" size="sm" className="w-full" onClick={() => setShowHint(!showHint)}>{showHint ? "Hide hint" : "Show a hint"}</Button>
-            {showHint && <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-400">{exercise.hints?.map((h: string, i: number) => <li key={i}>{h}</li>)}</ul>}
+            {showHint && <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-muted-foreground">{exercise.hints?.map((h: string, i: number) => <li key={i}>{h}</li>)}</ul>}
           </div>
         </div>
       </div>
 
-      <div className="border-t border-ink-700 p-5">
+      <div className="border-t border-border p-5">
         <div className="label mb-1.5">Technical explanation (required for foundational evidence)</div>
-        <p className="mb-3 text-xs text-slate-500">In your own words: what does this algorithm compute, why does it work, and what failed during your implementation?</p>
+        <p className="mb-3 text-xs text-foreground0">In your own words: what does this algorithm compute, why does it work, and what failed during your implementation?</p>
         <textarea className="input min-h-24" value={explanation} onChange={(e) => setExplanation(e.target.value)} placeholder="Explain the mechanics, not the definition…" />
         <div className="mt-2 flex items-center gap-3">
           <Button variant="outline" size="sm" onClick={submitExplanation} disabled={busy || explanation.trim().length < 40}>Save explanation</Button>
-          {explainState && <span className="text-xs text-accent-green">{explainState}</span>}
+          {explainState && <span className="text-xs text-foreground">{explainState}</span>}
         </div>
       </div>
     </section>

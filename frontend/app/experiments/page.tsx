@@ -9,7 +9,7 @@ import { Badge, Button, ErrorBox, PageHeader } from "@/components/ui";
 import { Input } from "@/components/ui/input";
 
 export default function ExperimentsPage() {
-  return <Suspense fallback={<div className="text-sm text-slate-500">Loading experiments…</div>}><ExperimentsInner /></Suspense>;
+  return <Suspense fallback={<div className="text-sm text-foreground0">Loading experiments…</div>}><ExperimentsInner /></Suspense>;
 }
 
 function ExperimentsInner() {
@@ -63,7 +63,7 @@ function ExperimentsInner() {
       <PageHeader eyebrow="Experimentation lab" title="Experiments" description="Choose an algorithm, edit its real config, set a seed and inspect stored metrics, series and artifacts. Every run is reproducible." />
       <ErrorBox message={error} />
       {!getToken() ? (
-        <div className="card p-6 text-sm text-slate-400"><Link href="/login" className="text-accent-blue">Sign in</Link> to run and store experiments.</div>
+        <div className="card p-6 text-sm text-muted-foreground"><Link href="/login" className="text-foreground">Sign in</Link> to run and store experiments.</div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-[290px_minmax(0,1fr)]">
           <div className="space-y-4">
@@ -80,10 +80,10 @@ function ExperimentsInner() {
             </section>
             <section className="card space-y-3 p-4">
               <div className="label">Run configuration</div>
-              <label className="block text-[11px] text-slate-400">Config (JSON)
+              <label className="block text-[11px] text-muted-foreground">Config (JSON)
                 <textarea className="input mt-1 font-mono text-[11px]" rows={9} value={configText} onChange={(e) => setConfigText(e.target.value)} />
               </label>
-              <label className="block text-[11px] text-slate-400">Seed
+              <label className="block text-[11px] text-muted-foreground">Seed
                 <input type="number" className="input mt-1" value={seed} onChange={(e) => setSeed(Number(e.target.value))} />
               </label>
               <Button className="w-full" onClick={run} disabled={busy}>{busy ? "Running…" : "Run experiment"}</Button>
@@ -96,15 +96,15 @@ function ExperimentsInner() {
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <div className="label mb-1">Result · {result.algorithm}</div>
-                    <h2 className="text-sm font-semibold text-slate-200">{result.title || "Untitled run"}</h2>
+                    <h2 className="text-sm font-semibold text-foreground">{result.title || "Untitled run"}</h2>
                   </div>
-                  <span className="font-mono text-[11px] text-slate-600">id {result.id} · seed {result.seed} · {result.duration_ms} ms</span>
+                  <span className="font-mono text-[11px] text-muted-foreground">id {result.id} · seed {result.seed} · {result.duration_ms} ms</span>
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {Object.entries(result.metrics || {}).filter(([, v]) => typeof v !== "object").map(([k, v]) => (
-                    <div key={k} className="rounded-md bg-ink-950 p-3">
-                      <div className="text-[11px] text-slate-500">{k.replace(/_/g, " ")}</div>
-                      <div className="font-mono text-sm text-slate-200">{typeof v === "number" ? Number(v).toFixed(4) : String(v)}</div>
+                    <div key={k} className="rounded-md bg-muted/40 p-3">
+                      <div className="text-[11px] text-foreground0">{k.replace(/_/g, " ")}</div>
+                      <div className="font-mono text-sm text-foreground">{typeof v === "number" ? Number(v).toFixed(4) : String(v)}</div>
                     </div>
                   ))}
                 </div>
@@ -112,36 +112,36 @@ function ExperimentsInner() {
                   <div className="mt-5 h-64 w-full">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
-                        <CartesianGrid stroke="#252c34" strokeDasharray="3 3" />
-                        <XAxis dataKey="x" stroke="#64748b" tick={{ fontSize: 11 }} />
-                        <YAxis stroke="#64748b" tick={{ fontSize: 11 }} width={50} />
-                        <Tooltip contentStyle={{ background: "#0b0d10", border: "1px solid #252c34", fontSize: 11 }} />
-                        <Line type="monotone" dataKey="value" stroke="#7c9cf5" dot={false} isAnimationActive={false} />
+                        <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" />
+                        <XAxis dataKey="x" stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 11 }} />
+                        <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 11 }} width={50} />
+                        <Tooltip contentStyle={{ background: "hsl(var(--popover))", border: "1px solid hsl(var(--border))", fontSize: 11 }} />
+                        <Line type="monotone" dataKey="value" stroke="hsl(var(--foreground))" dot={false} isAnimationActive={false} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
                 )}
-                <details className="mt-4 border-t border-ink-700 pt-3 text-xs">
-                  <summary className="cursor-pointer text-slate-400">Artifacts & logs</summary>
-                  <pre className="mt-3 max-h-80 overflow-auto rounded bg-ink-950 p-3 font-mono text-[11px] text-slate-400">{JSON.stringify(result.artifacts, null, 2).slice(0, 6000)}{"\n\n"}{result.logs}</pre>
+                <details className="mt-4 border-t border-border pt-3 text-xs">
+                  <summary className="cursor-pointer text-muted-foreground">Artifacts & logs</summary>
+                  <pre className="mt-3 max-h-80 overflow-auto rounded bg-muted/40 p-3 font-mono text-[11px] text-muted-foreground">{JSON.stringify(result.artifacts, null, 2).slice(0, 6000)}{"\n\n"}{result.logs}</pre>
                 </details>
               </section>
             ) : (
-              <div className="card grid place-items-center p-10 text-center text-sm text-slate-500">Run an experiment or select a recent one to inspect it.</div>
+              <div className="card grid place-items-center p-10 text-center text-sm text-foreground0">Run an experiment or select a recent one to inspect it.</div>
             )}
 
             <section className="card p-5">
               <div className="label mb-3">Recent runs ({runs.length})</div>
               {runs.length ? (
-                <div className="divide-y divide-ink-800">
+                <div className="divide-y divide-border">
                   {runs.map((r) => (
-                    <button key={r.id} onClick={() => setResult(r)} className="flex w-full items-center justify-between gap-3 py-2.5 text-left text-sm hover:text-slate-100">
-                      <span className="font-mono text-accent-blue">{r.algorithm}</span>
-                      <span className="text-xs text-slate-500">seed {r.seed} · {new Date(r.created_at).toLocaleString()} · {r.duration_ms} ms</span>
+                    <button key={r.id} onClick={() => setResult(r)} className="flex w-full items-center justify-between gap-3 py-2.5 text-left text-sm hover:text-foreground">
+                      <span className="font-mono text-foreground">{r.algorithm}</span>
+                      <span className="text-xs text-foreground0">seed {r.seed} · {new Date(r.created_at).toLocaleString()} · {r.duration_ms} ms</span>
                     </button>
                   ))}
                 </div>
-              ) : <p className="text-xs text-slate-500">No runs yet.</p>}
+              ) : <p className="text-xs text-foreground0">No runs yet.</p>}
             </section>
           </div>
         </div>

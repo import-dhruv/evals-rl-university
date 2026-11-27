@@ -17,13 +17,13 @@ export default function PortfolioPage() {
   return (
     <div>
       <PageHeader eyebrow="Research portfolio" title="Your documented work" description="Generated from stored evidence, experiments, reproductions and explanations. Copy it into your own repository and extend it." />
-      {error && <p className="mb-4 text-sm text-accent-red">{error}</p>}
-      {!getToken() ? <div className="card p-6 text-sm text-slate-400"><Link href="/login" className="text-accent-blue">Sign in</Link> to generate your portfolio.</div> : report ? (
+      {error && <p className="mb-4 text-sm text-destructive">{error}</p>}
+      {!getToken() ? <div className="card p-6 text-sm text-muted-foreground"><Link href="/login" className="text-foreground">Sign in</Link> to generate your portfolio.</div> : report ? (
         <div className="card p-6 sm:p-8">
           <div className="mb-5"><Badge variant="outline" className="font-mono">{report.evidence_count} evidence records included</Badge></div>
           <Markdown>{report.markdown}</Markdown>
         </div>
-      ) : <p className="text-sm text-slate-500">Generating report…</p>}
+      ) : <p className="text-sm text-foreground0">Generating report…</p>}
     </div>
   );
 }

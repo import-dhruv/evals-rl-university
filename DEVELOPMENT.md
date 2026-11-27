@@ -12,7 +12,7 @@ Living record of what is built, what is honest scaffolding, and what comes next.
 - [x] Argon2id password hashing, hashed bearer-token sessions, auth dependencies (`core/security.py`, `api/auth.py`).
 - [x] FastAPI app with CORS, health endpoint, global error handling (`main.py`).
 - [x] Seed pipeline for curriculum, papers, and projects (`seed.py`) — idempotent.
-- [x] Next.js 14 + TypeScript + shadcn/ui design system (new-york style), Geist Sans/Mono fonts, monochrome theme with **white primary / black secondary**, light/dark toggle, and all 16 routes using shadcn primitives (Button, Card, Input, Textarea, Select, Slider, Tabs, Accordion, Badge, Progress, Separator, ScrollArea, Tooltip, Label).
+- [x] Next.js 14 + TypeScript + shadcn/ui design system (new-york style), Geist Sans/Mono fonts, strict white-and-black monochrome theme (**white primary, black secondary**, grayscale-only charts and accents), white default canvas with dark inversion toggle, and all 16 routes using shadcn primitives (Button, Card, Input, Textarea, Select, Slider, Tabs, Accordion, Badge, Progress, Separator, ScrollArea, Tooltip, Label).
 - [x] Dashboard backed by live DB counts.
 - [x] All 16 frontend routes implemented and building (overview, paths, three discipline pages, papers, experiments, coding lab, projects, benchmarks, progress, portfolio, login/register, lesson viewer).
 - [x] Live HTTP smoke test: register → curriculum → lesson → hidden tests → experiment → evidence → competency; all 13 top-level pages return 200.

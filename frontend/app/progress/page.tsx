@@ -22,7 +22,7 @@ export default function ProgressPage() {
     <div>
       <PageHeader eyebrow="Personal learning engine" title="My progress" description="Competency is computed from an append-only evidence ledger. Passing tests, storing experiments, writing explanations and documenting reproductions are the only inputs." />
       <ErrorBox message={error} />
-      {!getToken() ? <div className="card p-6 text-sm text-slate-400"><Link href="/login" className="text-accent-blue">Sign in</Link> to see your progress.</div> : comp && (
+      {!getToken() ? <div className="card p-6 text-sm text-muted-foreground"><Link href="/login" className="text-foreground">Sign in</Link> to see your progress.</div> : comp && (
         <>
           <div className="grid gap-3 sm:grid-cols-3">
             <StatCard label="Current level" value={comp.level} hint={`Level ${comp.level_index + 1} of 6`} />
@@ -31,43 +31,43 @@ export default function ProgressPage() {
           </div>
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <section className="card p-5">
-              <h2 className="mb-4 text-sm font-semibold text-slate-200">Competency map</h2>
+              <h2 className="mb-4 text-sm font-semibold text-foreground">Competency map</h2>
               <LevelBar index={comp.level_index} level={comp.level} />
               <div className="mt-6 space-y-2">
                 {LEVELS.map((l, i) => (
-                  <div key={l} className={`flex items-center gap-3 rounded-md px-3 py-2 text-xs ${i <= comp.level_index ? "bg-accent-blue/5 text-slate-200" : "text-slate-500"}`}>
-                    <span className={`font-mono ${i <= comp.level_index ? "text-accent-blue" : "text-slate-600"}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <div key={l} className={`flex items-center gap-3 rounded-md px-3 py-2 text-xs ${i <= comp.level_index ? "bg-muted text-foreground" : "text-foreground0"}`}>
+                    <span className={`font-mono ${i <= comp.level_index ? "text-foreground" : "text-muted-foreground"}`}>{String(i + 1).padStart(2, "0")}</span>
                     {l}
-                    {i === comp.level_index && <span className="ml-auto tag border-accent-blue/30 text-accent-blue">current</span>}
+                    {i === comp.level_index && <span className="ml-auto tag border-primary text-foreground">current</span>}
                   </div>
                 ))}
               </div>
             </section>
             <section className="card p-5">
-              <h2 className="mb-4 text-sm font-semibold text-slate-200">Evidence gates</h2>
+              <h2 className="mb-4 text-sm font-semibold text-foreground">Evidence gates</h2>
               <dl className="space-y-3 text-xs">
                 {Object.entries(comp.gates).map(([k, v]) => (
-                  <div key={k} className="border-b border-ink-800 pb-2 last:border-0">
-                    <dt className="font-mono text-slate-300">{k.replace(/_/g, " ")}</dt>
-                    <dd className="mt-0.5 text-slate-500">{String(v)}</dd>
+                  <div key={k} className="border-b border-border pb-2 last:border-0">
+                    <dt className="font-mono text-foreground">{k.replace(/_/g, " ")}</dt>
+                    <dd className="mt-0.5 text-foreground0">{String(v)}</dd>
                   </div>
                 ))}
               </dl>
             </section>
           </div>
           <section className="card mt-6 p-5">
-            <h2 className="mb-4 text-sm font-semibold text-slate-200">Evidence ledger</h2>
+            <h2 className="mb-4 text-sm font-semibold text-foreground">Evidence ledger</h2>
             {evidence.length ? (
-              <div className="divide-y divide-ink-800">
+              <div className="divide-y divide-border">
                 {evidence.map((e) => (
                   <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
                     <Badge variant="outline" className="font-mono">{e.kind}</Badge>
-                    <span className="text-slate-500">{JSON.stringify(e.payload).slice(0, 120)}</span>
-                    <span className="text-slate-600">{new Date(e.created_at).toLocaleString()}</span>
+                    <span className="text-foreground0">{JSON.stringify(e.payload).slice(0, 120)}</span>
+                    <span className="text-muted-foreground">{new Date(e.created_at).toLocaleString()}</span>
                   </div>
                 ))}
               </div>
-            ) : <p className="text-xs text-slate-500">No evidence yet. Start with a lesson exercise.</p>}
+            ) : <p className="text-xs text-foreground0">No evidence yet. Start with a lesson exercise.</p>}
           </section>
         </>
       )}

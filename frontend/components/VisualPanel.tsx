@@ -12,30 +12,30 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Slider } from "@/components/ui/slider";
 
 const chartStyle = {
-  background: "#0b0d10", border: "1px solid #252c34", borderRadius: 8, fontSize: 11,
+  background: "hsl(var(--popover))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 11,
 };
 
 function Chart({ data, lines, bars, xKey }: {
   data: any[]; lines?: { key: string; color: string; name?: string }[]; bars?: { key: string; color: string; name?: string }[]; xKey: string;
 }) {
-  if (!data?.length) return <p className="text-xs text-slate-500">No data.</p>;
+  if (!data?.length) return <p className="text-xs text-foreground0">No data.</p>;
   return (
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         {bars ? (
           <BarChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: 0 }}>
-            <CartesianGrid stroke="#252c34" strokeDasharray="3 3" />
-            <XAxis dataKey={xKey} stroke="#64748b" tick={chartStyle} />
-            <YAxis stroke="#64748b" tick={chartStyle} width={44} />
+            <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" />
+            <XAxis dataKey={xKey} stroke="hsl(var(--muted-foreground))" tick={chartStyle} />
+            <YAxis stroke="hsl(var(--muted-foreground))" tick={chartStyle} width={44} />
             <Tooltip contentStyle={chartStyle} />
             <Legend wrapperStyle={{ fontSize: 11 }} />
             {bars.map((b) => <Bar key={b.key} dataKey={b.key} fill={b.color} name={b.name || b.key} />)}
           </BarChart>
         ) : (
           <LineChart data={data} margin={{ top: 8, right: 12, bottom: 4, left: 0 }}>
-            <CartesianGrid stroke="#252c34" strokeDasharray="3 3" />
-            <XAxis dataKey={xKey} stroke="#64748b" tick={chartStyle} />
-            <YAxis stroke="#64748b" tick={chartStyle} width={44} />
+            <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" />
+            <XAxis dataKey={xKey} stroke="hsl(var(--muted-foreground))" tick={chartStyle} />
+            <YAxis stroke="hsl(var(--muted-foreground))" tick={chartStyle} width={44} />
             <Tooltip contentStyle={chartStyle} />
             <Legend wrapperStyle={{ fontSize: 11 }} />
             {(lines || []).map((l) => <Line key={l.key} type="monotone" dataKey={l.key} stroke={l.color} dot={false} strokeWidth={1.8} name={l.name || l.key} isAnimationActive={false} />)}
@@ -60,15 +60,15 @@ function GridViz({ size, values, path, policy }: { size: number; values?: number
           const isPath = path?.some((p) => p.x === i % size && p.y === Math.floor(i / size));
           return (
             <div key={i} title={`state ${i}, value ${v.toFixed(3)}${policy ? `, action ${policy[i]}` : ""}`}
-              className={`grid h-11 w-11 place-items-center rounded border font-mono text-[11px] ${isPath ? "border-accent-blue" : "border-ink-700"}`}
+              className={`grid h-11 w-11 place-items-center rounded border font-mono text-[11px] ${isPath ? "border-primary" : "border-border"}`}
               style={{ background: bg }}>
-              <span className="text-slate-300">{policy ? arrows[policy[i]] ?? "·" : v.toFixed(2)}</span>
+              <span className="text-foreground">{policy ? arrows[policy[i]] ?? "·" : v.toFixed(2)}</span>
             </div>
           );
         })}
       </div>
       {path && path.length > 0 && (
-        <div className="text-xs text-slate-500">
+        <div className="text-xs text-foreground0">
           <div className="label mb-2">Trajectory</div>
           <div className="font-mono leading-5">
             {path.slice(0, 24).map((p, i) => <div key={i}>{String(i).padStart(2, "0")} → ({p.x},{p.y})</div>)}
@@ -138,13 +138,13 @@ export default function VisualPanel({ kind }: { kind: string }) {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="label mb-1">Interactive visualisation</div>
-          <h2 className="text-sm font-semibold text-slate-200">Observe the mechanism, then change a parameter</h2>
+          <h2 className="text-sm font-semibold text-foreground">Observe the mechanism, then change a parameter</h2>
         </div>
         <Button variant="outline" size="sm" onClick={load} disabled={busy}>{busy ? "Computing…" : "Recompute"}</Button>
       </div>
 
       {controlKeys.length > 0 && (
-        <div className="mb-5 grid gap-3 rounded-lg border border-ink-800 bg-ink-950 p-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mb-5 grid gap-3 rounded-lg border border-border bg-muted/40 p-3 sm:grid-cols-2 lg:grid-cols-3">
           {controlKeys.map((key) => (
             <div key={key} className="space-y-2">
               <Label className="text-[11px] capitalize">
@@ -175,67 +175,67 @@ export default function VisualPanel({ kind }: { kind: string }) {
         </div>
       )}
 
-      {error && <p className="mb-3 text-xs text-accent-red">{error}</p>}
-      {!data ? <p className="text-xs text-slate-500">Computing visualisation…</p> : (
+      {error && <p className="mb-3 text-xs text-destructive">{error}</p>}
+      {!data ? <p className="text-xs text-foreground0">Computing visualisation…</p> : (
         <div className="space-y-4">
           {(kind === "q_heatmap" || kind === "trajectory") && (
             <GridViz size={data.size || params.size || 4} values={data.grid} path={data.points} policy={data.policy} />
           )}
-          {kind === "bandit_curves" && <Chart xKey="steps" data={data.series?.steps?.map((s: number, i: number) => ({ steps: s, reward: data.series.average_reward[i], optimal: data.series.optimal_action_rate[i] })) || []} lines={[{ key: "reward", color: "#7c9cf5" }, { key: "optimal", color: "#5cc8a6" }]} />}
-          {kind === "gd_path" && <Chart xKey="step" data={data.path || []} lines={[{ key: "x", color: "#7c9cf5" }, { key: "gradient", color: "#d6a15c" }, { key: "value", color: "#5cc8a6" }]} />}
-          {kind === "ppo_clip" && <Chart xKey="ratio" data={data.series || []} lines={[{ key: "objective", color: "#7c9cf5" }, { key: "unclipped", color: "#5cc8a6", name: "unclipped" }, { key: "clipped", color: "#d6a15c", name: "clipped" }]} />}
-          {(kind === "dpo_shift" || kind === "preference_curve") && <Chart xKey="step" data={data.series?.step?.map((s: number, i: number) => ({ step: s, loss: data.series.loss[i], margin: data.series.margin?.[i] ?? data.series.accuracy?.[i] ?? 0 })) || []} lines={[{ key: "loss", color: "#e07b84" }, { key: "margin", color: "#5cc8a6", name: "margin / accuracy" }]} />}
-          {kind === "monte_carlo" && <Chart xKey="sample" data={data.series?.running_mean?.map((v: number, i: number) => ({ sample: i, mean: v, analytic: data.metrics.analytic })) || []} lines={[{ key: "mean", color: "#7c9cf5" }, { key: "analytic", color: "#5cc8a6", name: "analytic" }]} />}
-          {kind === "best_of_n" && <Chart xKey="n" data={data.series?.n?.map((n: number, i: number) => ({ n, p10: data.series.curves["0.1"][i], p30: data.series.curves["0.3"][i], p60: data.series.curves["0.6"][i] })) || []} lines={[{ key: "p10", color: "#e07b84", name: "p=0.1" }, { key: "p30", color: "#d6a15c", name: "p=0.3" }, { key: "p60", color: "#5cc8a6", name: "p=0.6" }]} />}
-          {kind === "reward_hacking" && <Chart xKey="pressure" data={data.series?.pressure?.map((p: number, i: number) => ({ pressure: p, true: data.series.true_reward[i], proxy: data.series.proxy_reward[i] })) || []} lines={[{ key: "true", color: "#5cc8a6" }, { key: "proxy", color: "#d6a15c" }]} />}
+          {kind === "bandit_curves" && <Chart xKey="steps" data={data.series?.steps?.map((s: number, i: number) => ({ steps: s, reward: data.series.average_reward[i], optimal: data.series.optimal_action_rate[i] })) || []} lines={[{ key: "reward", color: "hsl(var(--foreground))" }, { key: "optimal", color: "hsl(var(--muted-foreground))" }]} />}
+          {kind === "gd_path" && <Chart xKey="step" data={data.path || []} lines={[{ key: "x", color: "hsl(var(--foreground))" }, { key: "gradient", color: "hsl(var(--foreground) / 0.55)" }, { key: "value", color: "hsl(var(--muted-foreground))" }]} />}
+          {kind === "ppo_clip" && <Chart xKey="ratio" data={data.series || []} lines={[{ key: "objective", color: "hsl(var(--foreground))" }, { key: "unclipped", color: "hsl(var(--muted-foreground))", name: "unclipped" }, { key: "clipped", color: "hsl(var(--foreground) / 0.55)", name: "clipped" }]} />}
+          {(kind === "dpo_shift" || kind === "preference_curve") && <Chart xKey="step" data={data.series?.step?.map((s: number, i: number) => ({ step: s, loss: data.series.loss[i], margin: data.series.margin?.[i] ?? data.series.accuracy?.[i] ?? 0 })) || []} lines={[{ key: "loss", color: "hsl(var(--muted-foreground))" }, { key: "margin", color: "hsl(var(--muted-foreground))", name: "margin / accuracy" }]} />}
+          {kind === "monte_carlo" && <Chart xKey="sample" data={data.series?.running_mean?.map((v: number, i: number) => ({ sample: i, mean: v, analytic: data.metrics.analytic })) || []} lines={[{ key: "mean", color: "hsl(var(--foreground))" }, { key: "analytic", color: "hsl(var(--muted-foreground))", name: "analytic" }]} />}
+          {kind === "best_of_n" && <Chart xKey="n" data={data.series?.n?.map((n: number, i: number) => ({ n, p10: data.series.curves["0.1"][i], p30: data.series.curves["0.3"][i], p60: data.series.curves["0.6"][i] })) || []} lines={[{ key: "p10", color: "hsl(var(--muted-foreground))", name: "p=0.1" }, { key: "p30", color: "hsl(var(--foreground) / 0.55)", name: "p=0.3" }, { key: "p60", color: "hsl(var(--muted-foreground))", name: "p=0.6" }]} />}
+          {kind === "reward_hacking" && <Chart xKey="pressure" data={data.series?.pressure?.map((p: number, i: number) => ({ pressure: p, true: data.series.true_reward[i], proxy: data.series.proxy_reward[i] })) || []} lines={[{ key: "true", color: "hsl(var(--muted-foreground))" }, { key: "proxy", color: "hsl(var(--foreground) / 0.55)" }]} />}
           {kind === "judge_bias" && (
             <>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {Object.entries(data.metrics || {}).map(([k, v]) => (
-                  <div key={k} className="rounded-md bg-ink-950 p-3">
-                    <div className="text-[11px] text-slate-500">{k.replace(/_/g, " ")}</div>
-                    <div className="font-mono text-lg text-slate-200">{typeof v === "number" ? v.toFixed(3) : String(v)}</div>
+                  <div key={k} className="rounded-md bg-muted/40 p-3">
+                    <div className="text-[11px] text-foreground0">{k.replace(/_/g, " ")}</div>
+                    <div className="font-mono text-lg text-foreground">{typeof v === "number" ? v.toFixed(3) : String(v)}</div>
                   </div>
                 ))}
               </div>
-              <Chart xKey="bin" data={data.calibration || []} bars={[{ key: "empirical_agreement", color: "#7c9cf5", name: "agreement" }, { key: "predicted_confidence", color: "#5cc8a6", name: "confidence" }]} />
+              <Chart xKey="bin" data={data.calibration || []} bars={[{ key: "empirical_agreement", color: "hsl(var(--foreground))", name: "agreement" }, { key: "predicted_confidence", color: "hsl(var(--muted-foreground))", name: "confidence" }]} />
             </>
           )}
           {kind === "confusion_matrix" && data.report && (
             <div className="overflow-x-auto">
               <table className="w-full max-w-md text-sm">
-                <thead><tr className="text-slate-500"><th className="p-2 text-left">actual ↓ / predicted →</th>{data.report.confusion_matrix.labels.map((l: string) => <th key={l} className="p-2">{l}</th>)}</tr></thead>
+                <thead><tr className="text-foreground0"><th className="p-2 text-left">actual ↓ / predicted →</th>{data.report.confusion_matrix.labels.map((l: string) => <th key={l} className="p-2">{l}</th>)}</tr></thead>
                 <tbody>{data.report.confusion_matrix.matrix.map((row: number[], i: number) => (
-                  <tr key={i} className="border-t border-ink-800"><td className="p-2 text-slate-400">{data.report.confusion_matrix.labels[i]}</td>{row.map((v, j) => <td key={j} className="p-2 text-center font-mono text-slate-200">{v}</td>)}</tr>
+                  <tr key={i} className="border-t border-border"><td className="p-2 text-muted-foreground">{data.report.confusion_matrix.labels[i]}</td>{row.map((v, j) => <td key={j} className="p-2 text-center font-mono text-foreground">{v}</td>)}</tr>
                 ))}</tbody>
               </table>
-              <p className="mt-3 text-xs text-slate-500">Macro F1: {data.report.macro.f1.toFixed(3)} · Accuracy: {data.report.accuracy.toFixed(3)}</p>
+              <p className="mt-3 text-xs text-foreground0">Macro F1: {data.report.macro.f1.toFixed(3)} · Accuracy: {data.report.accuracy.toFixed(3)}</p>
             </div>
           )}
           {kind === "confidence_intervals" && (
             <div className="grid gap-3 sm:grid-cols-3">
               {["ci_a", "ci_b", "ci_difference"].map((k) => (
-                <div key={k} className="rounded-md bg-ink-950 p-3 text-xs">
+                <div key={k} className="rounded-md bg-muted/40 p-3 text-xs">
                   <div className="label mb-1">{k.replace("ci_", "")}</div>
-                  <div className="font-mono text-slate-200">[{data[k].low.toFixed(3)}, {data[k].high.toFixed(3)}]</div>
-                  <div className="text-slate-500">mean {data[k].mean.toFixed(3)}</div>
+                  <div className="font-mono text-foreground">[{data[k].low.toFixed(3)}, {data[k].high.toFixed(3)}]</div>
+                  <div className="text-foreground0">mean {data[k].mean.toFixed(3)}</div>
                 </div>
               ))}
-              <div className="rounded-md bg-ink-950 p-3 text-xs"><div className="label mb-1">McNemar p</div><div className="font-mono text-slate-200">{data.mcnemar.p_value.toFixed(4)}</div></div>
+              <div className="rounded-md bg-muted/40 p-3 text-xs"><div className="label mb-1">McNemar p</div><div className="font-mono text-foreground">{data.mcnemar.p_value.toFixed(4)}</div></div>
             </div>
           )}
           {kind === "per_case_table" && (
             <div>
-              <p className="mb-3 text-xs text-slate-500">Exact match: {data.exact_match.toFixed(2)} on these four cases.</p>
+              <p className="mb-3 text-xs text-foreground0">Exact match: {data.exact_match.toFixed(2)} on these four cases.</p>
               <div className="space-y-1.5 font-mono text-xs">
-                {["56", "Paris", "2x", "8"].map((p, i) => <div key={i} className="flex gap-3 rounded bg-ink-950 px-3 py-1.5"><span className="text-slate-600">{i}</span><span className="text-slate-300">{p}</span><span className="text-slate-600">vs</span><span className={p === ["56", "Paris", "2x", "9"][i] ? "text-accent-green" : "text-accent-red"}>{["56", "Paris", "2x", "9"][i]}</span></div>)}
+                {["56", "Paris", "2x", "8"].map((p, i) => <div key={i} className="flex gap-3 rounded bg-muted/40 px-3 py-1.5"><span className="text-muted-foreground">{i}</span><span className="text-foreground">{p}</span><span className="text-muted-foreground">vs</span><span className={p === ["56", "Paris", "2x", "9"][i] ? "text-foreground" : "text-destructive"}>{["56", "Paris", "2x", "9"][i]}</span></div>)}
               </div>
             </div>
           )}
           {kind === "dashboard" && (
             <div className="grid gap-3 sm:grid-cols-3">
               {["passed_exercises", "experiments", "benchmarks"].map((k) => (
-                <div key={k} className="rounded-md bg-ink-950 p-3"><div className="label mb-1">{k.replace(/_/g, " ")}</div><div className="font-mono text-xl text-slate-200">{data.stats?.[k] ?? 0}</div></div>
+                <div key={k} className="rounded-md bg-muted/40 p-3"><div className="label mb-1">{k.replace(/_/g, " ")}</div><div className="font-mono text-xl text-foreground">{data.stats?.[k] ?? 0}</div></div>
               ))}
             </div>
           )}
@@ -243,14 +243,14 @@ export default function VisualPanel({ kind }: { kind: string }) {
             <div className="flex flex-wrap items-center gap-2 text-xs">
               {["Base model", "SFT", "Preference data", "Reward model", "PPO / DPO / GRPO", "Evaluation"].map((step, i) => (
                 <div key={step} className="flex items-center gap-2">
-                  <div className="rounded-md border border-ink-700 bg-ink-950 px-3 py-2 text-slate-300">{step}</div>
-                  {i < 5 && <span className="text-slate-600">→</span>}
+                  <div className="rounded-md border border-border bg-muted/40 px-3 py-2 text-foreground">{step}</div>
+                  {i < 5 && <span className="text-muted-foreground">→</span>}
                 </div>
               ))}
-              <p className="w-full text-xs text-slate-500">Full transformer training is planned; the preference and DPO labs above are executable now.</p>
+              <p className="w-full text-xs text-foreground0">Full transformer training is planned; the preference and DPO labs above are executable now.</p>
             </div>
           )}
-          {kind === "none" && <p className="text-sm text-slate-500">This lesson uses the experiment lab below for its interactive component.</p>}
+          {kind === "none" && <p className="text-sm text-foreground0">This lesson uses the experiment lab below for its interactive component.</p>}
         </div>
       )}
     </section>
