@@ -19,7 +19,8 @@ Living record of what is built, what is honest scaffolding, and what comes next.
 
 ### Phase 2 — Learning engine
 - [x] Markdown lesson content with concept/math/visual/code/experiment/failure/references structure.
-- [x] Full-topic curriculum expansion: **173 lessons across 15 modules** covering every concept listed in the brief (evaluation, agents, benchmarks, infrastructure, RL math/fundamentals/classical/deep/advanced, SFT, preference learning, RLHF, DPO-family, reasoning). Generated from curated authored content by `scripts/build_deep_content.py`; seeded additively so learner evidence is never invalidated.
+- [x] Full-topic curriculum expansion: **191 lessons across 18 modules** covering every concept listed in the brief (evaluation, agents, benchmarks, infrastructure, RL math/fundamentals/classical/deep/advanced, SFT, preference learning, RLHF, DPO-family, reasoning). Generated from curated authored content by `scripts/build_deep_content.py`; seeded additively so learner evidence is never invalidated.
+- [x] Added 18 long-form **deep-dive** lessons (one new module per track) with full derivations, worked numeric examples, implementation checklists, failure analysis and primary references — covering evaluation statistics, judge calibration, benchmark validity, agent reliability, contamination, eval infrastructure, Bellman contraction, MC vs TD, Q-learning bias, the policy gradient theorem, GAE, PPO, the RLHF objective, Bradley–Terry, DPO derivation, the DPO family, GRPO and reward hacking.
 - [x] Additional visual endpoint kinds: Monte Carlo running mean and best-of-N curves.
 - [x] Curriculum API: tracks -> modules -> lessons -> exercises (hidden tests never exposed).
 - [x] Subprocess sandbox with AST allow-list, restricted builtins, rlimits, timeout (`core/sandbox.py`).

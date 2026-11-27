@@ -1,0 +1,152 @@
+[
+  {
+    "track": "evaluation-engineering",
+    "slug": "deep-dives-evals",
+    "title": "Module 6 — Evaluation Engineering Deep Dives",
+    "description": "Long-form derivations, worked examples and engineering walkthroughs for advanced practitioners.",
+    "lessons": [
+      {
+        "slug": "deep-eval-statistics",
+        "title": "Deep dive: statistical theory of evaluation",
+        "markdown_file": "deep-eval-statistics.md",
+        "visual_type": "confidence_intervals",
+        "estimated_minutes": 60
+      },
+      {
+        "slug": "deep-judge-calibration",
+        "title": "Deep dive: LLM judge calibration and bias",
+        "markdown_file": "deep-judge-calibration.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 60
+      },
+      {
+        "slug": "deep-benchmark-validity",
+        "title": "Deep dive: benchmark validity and reliability",
+        "markdown_file": "deep-benchmark-validity.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 55
+      },
+      {
+        "slug": "deep-agent-reliability",
+        "title": "Deep dive: agent reliability and trajectory analysis",
+        "markdown_file": "deep-agent-reliability.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 60
+      },
+      {
+        "slug": "deep-contamination",
+        "title": "Deep dive: contamination detection engineering",
+        "markdown_file": "deep-contamination.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 50
+      },
+      {
+        "slug": "deep-eval-infrastructure",
+        "title": "Deep dive: production evaluation infrastructure",
+        "markdown_file": "deep-eval-infrastructure.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 55
+      }
+    ]
+  },
+  {
+    "track": "reinforcement-learning",
+    "slug": "deep-dives-rl",
+    "title": "Module 6 — Reinforcement Learning Deep Dives",
+    "description": "Long-form derivations, worked examples and engineering walkthroughs for advanced practitioners.",
+    "lessons": [
+      {
+        "slug": "deep-bellman-contraction",
+        "title": "Deep dive: Bellman operators and convergence proofs",
+        "markdown_file": "deep-bellman-contraction.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 65
+      },
+      {
+        "slug": "deep-mc-vs-td",
+        "title": "Deep dive: Monte Carlo vs temporal difference",
+        "markdown_file": "deep-mc-vs-td.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 60
+      },
+      {
+        "slug": "deep-qlearning-bias",
+        "title": "Deep dive: Q-learning convergence and overestimation",
+        "markdown_file": "deep-qlearning-bias.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 60
+      },
+      {
+        "slug": "deep-policy-gradient",
+        "title": "Deep dive: the policy gradient theorem",
+        "markdown_file": "deep-policy-gradient.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 70
+      },
+      {
+        "slug": "deep-gae-actor-critic",
+        "title": "Deep dive: actor-critic and generalized advantage estimation",
+        "markdown_file": "deep-gae-actor-critic.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 65
+      },
+      {
+        "slug": "deep-ppo-clipping",
+        "title": "Deep dive: PPO clipping, KL and implementation",
+        "markdown_file": "deep-ppo-clipping.md",
+        "visual_type": "ppo_clip",
+        "estimated_minutes": 70
+      }
+    ]
+  },
+  {
+    "track": "rlhf-post-training",
+    "slug": "deep-dives-rlhf",
+    "title": "Module 6 — RLHF Deep Dives",
+    "description": "Long-form derivations, worked examples and engineering walkthroughs for advanced practitioners.",
+    "lessons": [
+      {
+        "slug": "deep-rlhf-objective",
+        "title": "Deep dive: deriving the RLHF objective",
+        "markdown_file": "deep-rlhf-objective.md",
+        "visual_type": "rlhf_flow",
+        "estimated_minutes": 70
+      },
+      {
+        "slug": "deep-bradley-terry",
+        "title": "Deep dive: Bradley-Terry reward modelling",
+        "markdown_file": "deep-bradley-terry.md",
+        "visual_type": "preference_curve",
+        "estimated_minutes": 65
+      },
+      {
+        "slug": "deep-dpo-derivation",
+        "title": "Deep dive: DPO from first principles",
+        "markdown_file": "deep-dpo-derivation.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 75
+      },
+      {
+        "slug": "deep-dpo-family",
+        "title": "Deep dive: the DPO algorithm family",
+        "markdown_file": "deep-dpo-family.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 65
+      },
+      {
+        "slug": "deep-grpo-reasoning",
+        "title": "Deep dive: GRPO and reasoning with verifiable rewards",
+        "markdown_file": "deep-grpo-reasoning.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 70
+      },
+      {
+        "slug": "deep-reward-hacking",
+        "title": "Deep dive: reward hacking and overoptimisation",
+        "markdown_file": "deep-reward-hacking.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 65
+      }
+    ]
+  }
+]

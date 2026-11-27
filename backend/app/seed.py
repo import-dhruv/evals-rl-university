@@ -639,6 +639,39 @@ def seed_deep_curriculum(db: Session) -> None:
     db.commit()
 
 
+def seed_deep_dives(db: Session) -> None:
+    """Additively seed long-form deep-dive lessons."""
+    path = CONTENT / "deep_dives.json"
+    if not path.exists():
+        return
+    for spec in json.loads(path.read_text(encoding="utf-8")):
+        track = db.query(Track).filter(Track.slug == spec["track"]).first()
+        if track is None:
+            continue
+        module = db.query(Module).filter(Module.track_id == track.id, Module.slug == spec["slug"]).first()
+        if module is None:
+            module = Module(
+                track_id=track.id, slug=spec["slug"], title=spec["title"],
+                description=spec["description"], order_index=200, status="active",
+            )
+            db.add(module)
+            db.flush()
+        for entry in spec["lessons"]:
+            if db.query(Lesson).filter(Lesson.module_id == module.id, Lesson.slug == entry["slug"]).first():
+                continue
+            markdown_path = LESSONS / entry["markdown_file"]
+            if not markdown_path.exists():
+                continue
+            db.add(Lesson(
+                module_id=module.id, slug=entry["slug"], title=entry["title"],
+                order_index=200 + spec["lessons"].index(entry),
+                content_markdown=markdown_path.read_text(encoding="utf-8"),
+                visual_type=entry["visual_type"], prerequisites=[],
+                estimated_minutes=entry["estimated_minutes"], status="active",
+            ))
+    db.commit()
+
+
 def seed_datasets(db: Session) -> None:
     if db.query(Dataset).count() > 0:
         return
@@ -676,6 +709,7 @@ def seed_all() -> None:
     try:
         seed_curriculum(db)
         seed_deep_curriculum(db)
+        seed_deep_dives(db)
         seed_datasets(db)
         seed_papers(db)
         seed_projects(db)
