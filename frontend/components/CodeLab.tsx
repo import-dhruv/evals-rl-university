@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { post } from "@/lib/api";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 const Editor = dynamic(() => import("@monaco-editor/react"), {
   ssr: false,
@@ -44,12 +46,16 @@ export default function CodeLab({ exercise, lessonId, onEvidence }: {
     <section className="card overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-700 px-5 py-3.5">
         <div>
-          <div className="label mb-1">Coding exercise · {exercise.difficulty} · {exercise.test_count} hidden tests</div>
+          <div className="mb-1 flex flex-wrap items-center gap-2">
+            <Badge variant="outline" className="font-mono uppercase tracking-widest">Coding exercise</Badge>
+            <Badge variant="muted" className="capitalize">{exercise.difficulty}</Badge>
+            <Badge variant="muted">{exercise.test_count} hidden tests</Badge>
+          </div>
           <h2 className="text-sm font-semibold text-slate-200">{exercise.title}</h2>
         </div>
         <div className="flex gap-2">
-          <button className="btn" onClick={() => { setCode(exercise.starter_code); setResult(null); }}>Reset</button>
-          <button className="btn btn-primary" onClick={runTests} disabled={busy}>{busy ? "Running…" : "Run hidden tests"}</button>
+          <Button variant="outline" size="sm" onClick={() => { setCode(exercise.starter_code); setResult(null); }}>Reset</Button>
+          <Button size="sm" onClick={runTests} disabled={busy}>{busy ? "Running…" : "Run hidden tests"}</Button>
         </div>
       </div>
 
@@ -87,7 +93,7 @@ export default function CodeLab({ exercise, lessonId, onEvidence }: {
             </div>
           )}
           <div className="mt-4 border-t border-ink-800 pt-3">
-            <button className="btn w-full" onClick={() => setShowHint(!showHint)}>{showHint ? "Hide hint" : "Show a hint"}</button>
+            <Button variant="ghost" size="sm" className="w-full" onClick={() => setShowHint(!showHint)}>{showHint ? "Hide hint" : "Show a hint"}</Button>
             {showHint && <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-400">{exercise.hints?.map((h: string, i: number) => <li key={i}>{h}</li>)}</ul>}
           </div>
         </div>
@@ -98,7 +104,7 @@ export default function CodeLab({ exercise, lessonId, onEvidence }: {
         <p className="mb-3 text-xs text-slate-500">In your own words: what does this algorithm compute, why does it work, and what failed during your implementation?</p>
         <textarea className="input min-h-24" value={explanation} onChange={(e) => setExplanation(e.target.value)} placeholder="Explain the mechanics, not the definition…" />
         <div className="mt-2 flex items-center gap-3">
-          <button className="btn" onClick={submitExplanation} disabled={busy || explanation.trim().length < 40}>Save explanation</button>
+          <Button variant="outline" size="sm" onClick={submitExplanation} disabled={busy || explanation.trim().length < 40}>Save explanation</Button>
           {explainState && <span className="text-xs text-accent-green">{explainState}</span>}
         </div>
       </div>

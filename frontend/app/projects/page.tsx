@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Check, FolderGit2 } from "lucide-react";
 import { get, put, getToken } from "@/lib/api";
-import { ErrorBox, PageHeader } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, ErrorBox, PageHeader } from "@/components/ui";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<any[]>([]);
@@ -23,8 +26,7 @@ export default function ProjectsPage() {
         milestone_index: index, status: "completed",
         evidence: `Verified locally at ${new Date().toISOString()}`, notes: "Implementation and tests reviewed.",
       });
-      const rows = await get<any[]>(`/api/projects/${active.slug}/progress`);
-      setProgress(rows);
+      setProgress(await get<any[]>(`/api/projects/${active.slug}/progress`));
     } catch (e) { setError((e as Error).message); }
   }
 
@@ -35,53 +37,70 @@ export default function ProjectsPage() {
     ["debugging", "Debugging challenges"], ["extensions", "Extension tasks"], ["deliverable", "Final deliverable"],
     ["readme_template", "README template"], ["report_template", "Research report template"],
   ];
+  const done = (i: number) => progress.some((p) => p.milestone_index === i && p.status === "completed");
 
   return (
     <div>
-      <PageHeader eyebrow="Project marketplace" title="Engineering projects" description="30 progressively harder projects, each with architecture, milestones, tests, expected outputs, criteria, debugging tasks and deliverables." />
+      <PageHeader eyebrow="Project marketplace" title="Engineering projects"
+        description="Thirty project briefs with architecture, milestones, tests, debugging tasks, evaluation criteria and deliverables."
+        action={<Badge variant="outline" className="font-mono">{projects.length} projects</Badge>} />
       <ErrorBox message={error} />
       <div className="mb-5 flex flex-wrap gap-2">
         {["", "beginner", "intermediate", "advanced", "research-grade"].map((l) => (
-          <button key={l} onClick={() => setLevel(l)} className={`btn ${level === l ? "btn-primary" : ""}`}>{l || "all levels"}</button>
+          <Button key={l} size="sm" variant={level === l ? "default" : "outline"} onClick={() => setLevel(l)}>{l || "all levels"}</Button>
         ))}
       </div>
-      <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)]">
-        <div className="max-h-[75vh] space-y-2 overflow-y-auto pr-1">
-          {projects.map((p) => (
-            <button key={p.id} onClick={() => { setActive(p); setProgress([]); }} className={`block w-full rounded-lg border p-3 text-left transition ${active?.id === p.id ? "border-accent-blue/60 bg-accent-blue/5" : "border-ink-700 bg-ink-900 hover:border-ink-600"}`}>
-              <div className="text-sm font-medium text-slate-200">{p.title}</div>
-              <div className="mt-1 text-[10px] text-accent-amber">{p.level} · {p.milestones.length} milestones</div>
-            </button>
-          ))}
-        </div>
-        <div className="min-w-0">
-          {!active ? <div className="card grid place-items-center p-14 text-sm text-slate-500">Select a project to view its brief.</div> : (
-            <article className="card p-6">
-              <div className="label mb-2">{active.level}</div>
-              <h2 className="text-xl font-semibold tracking-tight text-slate-50">{active.title}</h2>
-              <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                {FIELDS.map(([key, label]) => active[key] && (
-                  <div key={key}>
-                    <h3 className="label mb-1.5">{label}</h3>
-                    <p className="whitespace-pre-wrap text-[13px] leading-6 text-slate-300">{active[key]}</p>
+      <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+        <Card className="p-2">
+          <ScrollArea className="h-[72vh]">
+            <div className="space-y-1.5 pr-2">
+              {projects.map((p) => (
+                <button key={p.id} onClick={() => { setActive(p); setProgress([]); }}
+                  className={`block w-full rounded-md border p-3 text-left transition-colors ${active?.id === p.id ? "border-primary bg-accent" : "border-transparent hover:bg-accent/60"}`}>
+                  <div className="text-sm font-medium leading-snug">{p.title}</div>
+                  <div className="mt-2 flex gap-1.5">
+                    <Badge variant="secondary" className="capitalize">{p.level}</Badge>
+                    <Badge variant="muted">{p.milestones.length} milestones</Badge>
                   </div>
-                ))}
+                </button>
+              ))}
+            </div>
+          </ScrollArea>
+        </Card>
+
+        <div className="min-w-0">
+          {!active ? (
+            <Card className="grid place-items-center p-14 text-center text-sm text-muted-foreground">
+              <div><FolderGit2 className="mx-auto mb-3 h-6 w-6" />Select a project to view its brief.</div>
+            </Card>
+          ) : (
+            <Card className="p-6">
+              <div className="space-y-2">
+                <Badge variant="muted" className="capitalize">{active.level}</Badge>
+                <h2 className="text-xl font-semibold tracking-tight">{active.title}</h2>
               </div>
-              <div className="mt-6 border-t border-ink-700 pt-5">
-                <h3 className="label mb-3">Implementation milestones</h3>
+              <Accordion type="multiple" className="mt-5">
+                {FIELDS.filter(([k]) => active[k]).map(([key, label]) => (
+                  <AccordionItem key={key} value={key}>
+                    <AccordionTrigger>{label}</AccordionTrigger>
+                    <AccordionContent className="whitespace-pre-wrap">{active[key]}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+              <div className="mt-6 border-t border-border pt-5">
+                <div className="label mb-3">Implementation milestones</div>
                 <div className="space-y-2">
-                  {active.milestones.map((m: string, i: number) => {
-                    const done = progress.some((p) => p.milestone_index === i && p.status === "completed");
-                    return (
-                      <div key={i} className="flex items-center justify-between gap-3 rounded-md border border-ink-700 bg-ink-950 px-3 py-2 text-sm">
-                        <span className={done ? "text-slate-500 line-through" : "text-slate-300"}>{i + 1}. {m}</span>
-                        <button className="btn" disabled={done || !getToken()} onClick={() => complete(i)}>{done ? "done" : "Mark evidence"}</button>
-                      </div>
-                    );
-                  })}
+                  {active.milestones.map((m: string, i: number) => (
+                    <div key={i} className="flex items-center justify-between gap-3 rounded-md border border-border bg-muted/30 px-3 py-2 text-sm">
+                      <span className={done(i) ? "text-muted-foreground line-through" : ""}>{i + 1}. {m}</span>
+                      <Button size="sm" variant={done(i) ? "outline" : "default"} disabled={done(i) || !getToken()} onClick={() => complete(i)}>
+                        {done(i) ? <><Check className="h-3.5 w-3.5" /> done</> : "Mark evidence"}
+                      </Button>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </article>
+            </Card>
           )}
         </div>
       </div>

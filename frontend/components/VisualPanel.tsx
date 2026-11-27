@@ -5,6 +5,11 @@ import {
   CartesianGrid, Legend, Line, LineChart, Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 import { get, post } from "@/lib/api";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
 
 const chartStyle = {
   background: "#0b0d10", border: "1px solid #252c34", borderRadius: 8, fontSize: 11,
@@ -124,6 +129,8 @@ export default function VisualPanel({ kind }: { kind: string }) {
     judge_bias: ["position_bias", "verbosity_bias", "self_preference", "n", "seed"],
     reward_hacking: ["gap", "seed"],
     preference_curve: ["seed"],
+    monte_carlo: ["n", "seed"],
+    best_of_n: [],
   }[kind] || [];
 
   return (
@@ -133,26 +140,37 @@ export default function VisualPanel({ kind }: { kind: string }) {
           <div className="label mb-1">Interactive visualisation</div>
           <h2 className="text-sm font-semibold text-slate-200">Observe the mechanism, then change a parameter</h2>
         </div>
-        <button className="btn" onClick={load} disabled={busy}>{busy ? "Computing…" : "Recompute"}</button>
+        <Button variant="outline" size="sm" onClick={load} disabled={busy}>{busy ? "Computing…" : "Recompute"}</Button>
       </div>
 
       {controlKeys.length > 0 && (
         <div className="mb-5 grid gap-3 rounded-lg border border-ink-800 bg-ink-950 p-3 sm:grid-cols-2 lg:grid-cols-3">
           {controlKeys.map((key) => (
-            <label key={key} className="text-[11px] text-slate-400">
-              <span className="mb-1 block font-medium">{key.replace(/_/g, " ")}: <span className="font-mono text-slate-200">{String(params[key])}</span></span>
+            <div key={key} className="space-y-2">
+              <Label className="text-[11px] capitalize">
+                {key.replace(/_/g, " ")} <span className="font-mono text-foreground">{String(params[key])}</span>
+              </Label>
               {key === "algorithm" ? (
-                <select className="input py-1" value={params.algorithm} onChange={(e) => set("algorithm", e.target.value)}>
-                  {["q_learning", "sarsa", "expected_sarsa", "epsilon_greedy", "ucb", "thompson"].map((a) => <option key={a}>{a}</option>)}
-                </select>
+                <Select value={params.algorithm} onValueChange={(v) => set("algorithm", v)}>
+                  <SelectTrigger className="h-8"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {["q_learning", "sarsa", "expected_sarsa", "epsilon_greedy", "ucb", "thompson"].map((a) => <SelectItem key={a} value={a}>{a}</SelectItem>)}
+                  </SelectContent>
+                </Select>
               ) : key === "func" ? (
-                <select className="input py-1" value={params.func} onChange={(e) => set("func", e.target.value)}>
-                  {["quartic", "quadratic", "sine"].map((a) => <option key={a}>{a}</option>)}
-                </select>
+                <Select value={params.func} onValueChange={(v) => set("func", v)}>
+                  <SelectTrigger className="h-8"><SelectValue /></SelectTrigger>
+                  <SelectContent>
+                    {["quartic", "quadratic", "sine"].map((a) => <SelectItem key={a} value={a}>{a}</SelectItem>)}
+                  </SelectContent>
+                </Select>
               ) : (
-                <input type="range" className="w-full accent-[#7c9cf5]" min={sliders[key]?.min ?? 0} max={sliders[key]?.max ?? 10} step={sliders[key]?.step ?? 1} value={params[key]} onChange={(e) => set(key, Number(e.target.value))} />
+                <Slider
+                  min={sliders[key]?.min ?? 0} max={sliders[key]?.max ?? 10} step={sliders[key]?.step ?? 1}
+                  value={[params[key]]} onValueChange={([v]) => set(key, v)}
+                />
               )}
-            </label>
+            </div>
           ))}
         </div>
       )}
@@ -167,6 +185,8 @@ export default function VisualPanel({ kind }: { kind: string }) {
           {kind === "gd_path" && <Chart xKey="step" data={data.path || []} lines={[{ key: "x", color: "#7c9cf5" }, { key: "gradient", color: "#d6a15c" }, { key: "value", color: "#5cc8a6" }]} />}
           {kind === "ppo_clip" && <Chart xKey="ratio" data={data.series || []} lines={[{ key: "objective", color: "#7c9cf5" }, { key: "unclipped", color: "#5cc8a6", name: "unclipped" }, { key: "clipped", color: "#d6a15c", name: "clipped" }]} />}
           {(kind === "dpo_shift" || kind === "preference_curve") && <Chart xKey="step" data={data.series?.step?.map((s: number, i: number) => ({ step: s, loss: data.series.loss[i], margin: data.series.margin?.[i] ?? data.series.accuracy?.[i] ?? 0 })) || []} lines={[{ key: "loss", color: "#e07b84" }, { key: "margin", color: "#5cc8a6", name: "margin / accuracy" }]} />}
+          {kind === "monte_carlo" && <Chart xKey="sample" data={data.series?.running_mean?.map((v: number, i: number) => ({ sample: i, mean: v, analytic: data.metrics.analytic })) || []} lines={[{ key: "mean", color: "#7c9cf5" }, { key: "analytic", color: "#5cc8a6", name: "analytic" }]} />}
+          {kind === "best_of_n" && <Chart xKey="n" data={data.series?.n?.map((n: number, i: number) => ({ n, p10: data.series.curves["0.1"][i], p30: data.series.curves["0.3"][i], p60: data.series.curves["0.6"][i] })) || []} lines={[{ key: "p10", color: "#e07b84", name: "p=0.1" }, { key: "p30", color: "#d6a15c", name: "p=0.3" }, { key: "p60", color: "#5cc8a6", name: "p=0.6" }]} />}
           {kind === "reward_hacking" && <Chart xKey="pressure" data={data.series?.pressure?.map((p: number, i: number) => ({ pressure: p, true: data.series.true_reward[i], proxy: data.series.proxy_reward[i] })) || []} lines={[{ key: "true", color: "#5cc8a6" }, { key: "proxy", color: "#d6a15c" }]} />}
           {kind === "judge_bias" && (
             <>

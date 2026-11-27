@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, BookOpen, Layers3 } from "lucide-react";
 import { get } from "@/lib/api";
-import { ErrorBox, PageHeader } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, ErrorBox, PageHeader } from "@/components/ui";
 
 export default function PathsPage() {
   const [tracks, setTracks] = useState<any[]>([]);
@@ -11,40 +12,42 @@ export default function PathsPage() {
 
   useEffect(() => { get<any[]>("/api/curriculum/tracks").then(setTracks).catch((e) => setError(e.message)); }, []);
 
+  const total = tracks.reduce((n, t) => n + t.modules.reduce((m: number, mod: any) => m + mod.lessons.length, 0), 0);
+
   return (
     <div>
-      <PageHeader eyebrow="Curriculum" title="Learning paths" description="Three progressive tracks. Each lesson links concept, mathematics, visualisation, executable code, hidden tests and an experiment." />
+      <PageHeader eyebrow="Curriculum" title="Learning paths"
+        description="Three progressive tracks, fifteen modules and every concept in evaluation engineering, RL and RLHF. Each lesson links theory, mathematics, code, experiment and evidence."
+        action={<Badge variant="outline" className="font-mono">{total} lessons</Badge>} />
       <ErrorBox message={error} />
-      <div className="space-y-8">
+      <div className="space-y-10">
         {tracks.map((track) => (
-          <section key={track.id}>
-            <div className="mb-3 flex items-baseline gap-3">
-              <h2 className="text-lg font-semibold text-slate-100">{track.title}</h2>
-              <span className="text-xs text-slate-500">{track.modules.length} modules</span>
+          <section key={track.id} className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-semibold tracking-tight">{track.title}</h2>
+                <p className="mt-1 text-sm text-muted-foreground">{track.description}</p>
+              </div>
+              <Badge variant="muted">{track.modules.length} modules</Badge>
             </div>
-            <p className="mb-4 text-sm text-slate-400">{track.description}</p>
             <div className="grid gap-4 lg:grid-cols-2">
               {track.modules.map((module: any) => (
-                <div key={module.id} className="card p-5">
-                  <div className="flex items-start justify-between gap-3">
-                    <h3 className="text-sm font-semibold text-slate-200">{module.title}</h3>
-                    <span className={`tag ${module.status === "active" ? "border-accent-green/30 text-accent-green" : ""}`}>
-                      {module.status === "active" ? "active" : "planned"}
-                    </span>
-                  </div>
-                  {module.description && <p className="mt-1.5 text-xs text-slate-500">{module.description}</p>}
-                  <div className="mt-4 space-y-1.5">
-                    {module.lessons.length ? module.lessons.map((lesson: any) => (
-                      <Link key={lesson.id} href={`/learn/${lesson.id}`} className="flex items-center justify-between rounded-md px-2 py-1.5 text-sm text-slate-300 transition hover:bg-ink-800 hover:text-slate-100">
-                        <span className="flex items-center gap-2">
-                          <span className="text-xs text-slate-600">{String(lesson.order_index + 1).padStart(2, "0")}</span>
-                          {lesson.title}
-                        </span>
-                        <span className="text-[11px] text-slate-600">{lesson.estimated_minutes} min {lesson.has_exercise ? "· exercise" : ""}</span>
-                      </Link>
-                    )) : <p className="text-xs text-slate-600">Content planned — not yet implemented.</p>}
-                  </div>
-                </div>
+                <Card key={module.id}>
+                  <CardHeader className="pb-3">
+                    <CardTitle className="flex items-center gap-2 text-sm"><Layers3 className="h-4 w-4" /> {module.title}</CardTitle>
+                    <p className="text-xs text-muted-foreground">{module.description}</p>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="max-h-56 space-y-0.5 overflow-y-auto pr-1">
+                      {module.lessons.length ? module.lessons.map((lesson: any) => (
+                        <Link key={lesson.id} href={`/learn/${lesson.id}`} className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground">
+                          <span className="flex min-w-0 items-center gap-2 truncate"><BookOpen className="h-3.5 w-3.5 shrink-0" /> {lesson.title}</span>
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                        </Link>
+                      )) : <p className="text-xs text-muted-foreground">Planned module.</p>}
+                    </div>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           </section>

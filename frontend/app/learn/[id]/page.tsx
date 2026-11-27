@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { ArrowLeft, BookOpen, ChartNoAxesCombined, FlaskConical, SquareTerminal } from "lucide-react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { get, post, getToken } from "@/lib/api";
-import { ErrorBox, Markdown, PageHeader } from "@/components/ui";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, ErrorBox, Markdown, Separator } from "@/components/ui";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
 import VisualPanel from "@/components/VisualPanel";
 import CodeLab from "@/components/CodeLab";
 
@@ -17,7 +20,7 @@ export default function LessonPage() {
   const [algo, setAlgo] = useState("");
   const [result, setResult] = useState<any>(null);
   const [busy, setBusy] = useState(false);
-  const [evidenceVersion, setEvidenceVersion] = useState(0);
+  const [seed, setSeed] = useState(0);
 
   useEffect(() => {
     get(`/api/curriculum/lessons/${id}`).then((l) => {
@@ -29,9 +32,7 @@ export default function LessonPage() {
           : l.visual_type === "bandit_curves" ? "epsilon_greedy"
           : l.visual_type === "reward_hacking" ? "reward_hacking"
           : l.visual_type === "dpo_shift" ? "dpo_toy"
-          : l.visual_type === "judge_bias" ? "epsilon_greedy"
-          : l.visual_type === "ppo_clip" ? "reward_hacking"
-          : l.module?.track === "RLHF" ? "preferences" : "q_learning";
+          : l.module?.track === "RLHF" ? "bradley_terry" : "q_learning";
         setAlgo(c.some((x) => x.name === preferred) ? preferred : c[0]?.name || "");
       });
     }).catch((e) => setError(e.message));
@@ -40,9 +41,8 @@ export default function LessonPage() {
   async function runExperiment() {
     setBusy(true); setError(null);
     try {
-      const r = await post("/api/experiments/", { algorithm: algo, config: {}, seed: 0, title: lesson?.title });
+      const r = await post("/api/experiments/", { algorithm: algo, config: {}, seed, title: lesson?.title });
       setResult(r);
-      setEvidenceVersion((v) => v + 1);
     } catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
   }
@@ -51,105 +51,110 @@ export default function LessonPage() {
   const chartData: any[] = series.reward?.map((v: number, i: number) => ({ x: series.episodes?.[i] ?? i, reward: v }))
     || series.average_reward?.map((v: number, i: number) => ({ x: series.steps?.[i] ?? i, reward: v }))
     || series.loss?.map((v: number, i: number) => ({ x: series.step?.[i] ?? i, loss: v }))
-    || series.path?.map((p: any, i: number) => ({ x: i, value: p.value, x_pos: p.x }))
+    || series.path?.map((p: any, i: number) => ({ x: i, value: p.value }))
     || [];
   const chartKey = chartData.length ? Object.keys(chartData[0]).find((k) => k !== "x") || "value" : "reward";
 
   return (
     <div>
       <ErrorBox message={error} />
-      {!lesson && !error && <p className="text-sm text-slate-500">Loading lesson…</p>}
+      {!lesson && !error && <p className="text-sm text-muted-foreground">Loading lesson…</p>}
       {lesson && (
         <>
-          <PageHeader
-            eyebrow={`${lesson.module.track} · ${lesson.module.title}`}
-            title={lesson.title}
-            description={`${lesson.estimated_minutes} min · ${lesson.status === "active" ? "active" : "planned"} lesson. Read, observe, implement, experiment, explain.`}
-            action={<Link href="/paths" className="btn">← All paths</Link>}
-          />
-
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
-            <div className="min-w-0 space-y-6">
-              <article className="card p-5 sm:p-7"><Markdown>{lesson.content_markdown}</Markdown></article>
-              <VisualPanel key={`${lesson.id}-${evidenceVersion}`} kind={lesson.visual_type} />
-              {lesson.exercise && (
-                <CodeLab key={lesson.exercise.id} exercise={lesson.exercise} lessonId={lesson.id} onEvidence={() => setEvidenceVersion((v) => v + 1)} />
-              )}
-
-              <section className="card p-5">
-                <div className="mb-1 label">Experiment</div>
-                <h2 className="mb-1 text-sm font-semibold text-slate-200">Run a real, seeded computation</h2>
-                <p className="mb-4 text-xs text-slate-500">Results are stored with algorithm, config, seed and metrics. No hardcoded curves.</p>
-                {!getToken() ? (
-                  <p className="text-sm text-slate-500"><Link className="text-accent-blue" href="/login">Sign in</Link> to run and save experiments.</p>
-                ) : (
-                  <>
-                    <div className="flex flex-wrap items-end gap-3">
-                      <label className="min-w-52 flex-1 text-[11px] text-slate-400">
-                        Algorithm
-                        <select className="input mt-1" value={algo} onChange={(e) => setAlgo(e.target.value)}>
-                          {catalogue.map((c) => <option key={c.name} value={c.name}>{c.title} ({c.track})</option>)}
-                        </select>
-                      </label>
-                      <button className="btn btn-primary" onClick={runExperiment} disabled={busy || !algo}>{busy ? "Running…" : "Run experiment"}</button>
-                    </div>
-                    {algo && catalogue.find((c) => c.name === algo) && (
-                      <p className="mt-3 text-xs text-slate-500">{catalogue.find((c) => c.name === algo)?.description}</p>
-                    )}
-                    {result && (
-                      <div className="mt-5 space-y-4">
-                        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                          {Object.entries(result.metrics || {}).filter(([, v]) => typeof v !== "object").map(([k, v]) => (
-                            <div key={k} className="rounded-md bg-ink-950 p-3">
-                              <div className="text-[11px] text-slate-500">{k.replace(/_/g, " ")}</div>
-                              <div className="font-mono text-sm text-slate-200">{typeof v === "number" ? Number(v).toFixed(4) : String(v)}</div>
-                            </div>
-                          ))}
-                        </div>
-                        {chartData.length > 0 && (
-                          <div className="h-56 w-full">
-                            <ResponsiveContainer width="100%" height="100%">
-                              <LineChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
-                                <CartesianGrid stroke="#252c34" strokeDasharray="3 3" />
-                                <XAxis dataKey="x" stroke="#64748b" tick={{ fontSize: 11 }} />
-                                <YAxis stroke="#64748b" tick={{ fontSize: 11 }} width={50} />
-                                <Tooltip contentStyle={{ background: "#0b0d10", border: "1px solid #252c34", fontSize: 11 }} />
-                                <Line type="monotone" dataKey={chartKey} stroke="#7c9cf5" dot={false} isAnimationActive={false} />
-                              </LineChart>
-                            </ResponsiveContainer>
-                          </div>
-                        )}
-                        <p className="font-mono text-[11px] text-slate-600">Run ID: {result.id} · seed {result.seed} · {result.duration_ms} ms</p>
-                        <Link href={`/experiments?run=${result.id}`} className="btn">Open full result →</Link>
-                      </div>
-                    )}
-                  </>
-                )}
-              </section>
+          <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+            <div className="min-w-0 space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="outline" className="font-mono uppercase">{lesson.module.track}</Badge>
+                <Badge variant="muted">{lesson.module.title}</Badge>
+                <Badge variant={lesson.status === "active" ? "default" : "muted"}>{lesson.status}</Badge>
+              </div>
+              <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{lesson.title}</h1>
+              <p className="text-sm text-muted-foreground">{lesson.estimated_minutes} min · read → observe → implement → test → experiment → explain</p>
             </div>
-
-            <aside className="space-y-4">
-              <div className="card p-4">
-                <div className="label mb-2">Workflow</div>
-                <ol className="space-y-2 text-xs text-slate-400">
-                  {["Read", "Observe", "Implement", "Test", "Experiment", "Explain"].map((s, i) => (
-                    <li key={s} className="flex gap-2"><span className="font-mono text-accent-blue">{i + 1}</span>{s}</li>
-                  ))}
-                </ol>
-              </div>
-              <div className="card p-4">
-                <div className="label mb-2">Lesson metadata</div>
-                <dl className="space-y-2 text-xs">
-                  <div className="flex justify-between"><dt className="text-slate-500">Visual</dt><dd className="font-mono text-slate-300">{lesson.visual_type}</dd></div>
-                  <div className="flex justify-between"><dt className="text-slate-500">Exercise</dt><dd className="text-slate-300">{lesson.exercise ? "yes" : "no"}</dd></div>
-                  <div className="flex justify-between"><dt className="text-slate-500">Status</dt><dd className="text-slate-300">{lesson.status}</dd></div>
-                </dl>
-              </div>
-              <div className="card p-4 text-xs leading-5 text-slate-500">
-                Mastery requires working code, passing tests, a stored experiment and a written explanation. Clicking through this page earns nothing.
-              </div>
-            </aside>
+            <Button asChild variant="outline" size="sm"><Link href="/paths"><ArrowLeft className="h-4 w-4" /> All paths</Link></Button>
           </div>
+
+          <Tabs defaultValue="content" className="space-y-5">
+            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">
+              <TabsTrigger value="content"><BookOpen className="h-4 w-4" /> Read</TabsTrigger>
+              <TabsTrigger value="visual"><ChartNoAxesCombined className="h-4 w-4" /> Observe</TabsTrigger>
+              <TabsTrigger value="code" disabled={!lesson.exercise}><SquareTerminal className="h-4 w-4" /> Implement</TabsTrigger>
+              <TabsTrigger value="experiment"><FlaskConical className="h-4 w-4" /> Experiment</TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="content">
+              <Card><CardContent className="pt-5"><Markdown>{lesson.content_markdown}</Markdown></CardContent></Card>
+            </TabsContent>
+
+            <TabsContent value="visual"><VisualPanel kind={lesson.visual_type} /></TabsContent>
+
+            <TabsContent value="code">
+              {lesson.exercise ? <CodeLab exercise={lesson.exercise} lessonId={lesson.id} /> : (
+                <Card><CardContent className="py-10 text-center text-sm text-muted-foreground">No graded exercise is attached to this lesson yet.</CardContent></Card>
+              )}
+            </TabsContent>
+
+            <TabsContent value="experiment">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Run a real, seeded computation</CardTitle>
+                  <p className="text-xs text-muted-foreground">Results are stored with algorithm, config, seed and metrics. No hardcoded curves.</p>
+                </CardHeader>
+                <CardContent>
+                  {!getToken() ? (
+                    <p className="text-sm text-muted-foreground"><Link className="underline" href="/login">Sign in</Link> to run and save experiments.</p>
+                  ) : (
+                    <>
+                      <div className="flex flex-wrap items-end gap-3">
+                        <label className="min-w-52 flex-1 space-y-1.5 text-xs text-muted-foreground">
+                          Algorithm
+                          <select className="input" value={algo} onChange={(e) => setAlgo(e.target.value)}>
+                            {catalogue.map((c) => <option key={c.name} value={c.name}>{c.title} ({c.track})</option>)}
+                          </select>
+                        </label>
+                        <label className="w-24 space-y-1.5 text-xs text-muted-foreground">
+                          Seed
+                          <Input type="number" value={seed} onChange={(e) => setSeed(Number(e.target.value))} />
+                        </label>
+                        <Button onClick={runExperiment} disabled={busy || !algo}>{busy ? "Running…" : "Run experiment"}</Button>
+                      </div>
+                      {algo && catalogue.find((c) => c.name === algo) && (
+                        <p className="mt-3 text-xs text-muted-foreground">{catalogue.find((c) => c.name === algo)?.description}</p>
+                      )}
+                      {result && (
+                        <div className="mt-5 space-y-4">
+                          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                            {Object.entries(result.metrics || {}).filter(([, v]) => typeof v !== "object").map(([k, v]) => (
+                              <div key={k} className="rounded-md border border-border bg-muted/40 p-3">
+                                <div className="text-[11px] text-muted-foreground">{k.replace(/_/g, " ")}</div>
+                                <div className="font-mono text-sm">{typeof v === "number" ? Number(v).toFixed(4) : String(v)}</div>
+                              </div>
+                            ))}
+                          </div>
+                          {chartData.length > 0 && (
+                            <div className="h-56 w-full">
+                              <ResponsiveContainer width="100%" height="100%">
+                                <LineChart data={chartData} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
+                                  <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" />
+                                  <XAxis dataKey="x" stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 11 }} />
+                                  <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 11 }} width={50} />
+                                  <Tooltip contentStyle={{ background: "hsl(var(--popover))", border: "1px solid hsl(var(--border))", fontSize: 11 }} />
+                                  <Line type="monotone" dataKey={chartKey} stroke="hsl(var(--primary))" dot={false} isAnimationActive={false} />
+                                </LineChart>
+                              </ResponsiveContainer>
+                            </div>
+                          )}
+                          <Separator />
+                          <p className="font-mono text-[11px] text-muted-foreground">Run ID {result.id} · seed {result.seed} · {result.duration_ms} ms</p>
+                          <Button asChild variant="outline" size="sm"><Link href={`/experiments?run=${result.id}`}>Open full result →</Link></Button>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
         </>
       )}
     </div>

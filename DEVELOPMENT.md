@@ -2,7 +2,7 @@
 
 Living record of what is built, what is honest scaffolding, and what comes next.
 
-**Last updated:** 2026-11-27 (end of Phase 1–2 vertical slice, Phase 3–7 scaffolding)
+**Last updated:** 2026-11-27 (UI revamp + full-topic curriculum expansion)
 
 ## Completed features
 
@@ -12,13 +12,15 @@ Living record of what is built, what is honest scaffolding, and what comes next.
 - [x] Argon2id password hashing, hashed bearer-token sessions, auth dependencies (`core/security.py`, `api/auth.py`).
 - [x] FastAPI app with CORS, health endpoint, global error handling (`main.py`).
 - [x] Seed pipeline for curriculum, papers, and projects (`seed.py`) — idempotent.
-- [x] Next.js 14 + TypeScript + Tailwind design system and full responsive navigation.
+- [x] Next.js 14 + TypeScript + shadcn/ui design system (new-york style), Geist Sans/Mono fonts, monochrome theme with **white primary / black secondary**, light/dark toggle, and all 16 routes using shadcn primitives (Button, Card, Input, Textarea, Select, Slider, Tabs, Accordion, Badge, Progress, Separator, ScrollArea, Tooltip, Label).
 - [x] Dashboard backed by live DB counts.
 - [x] All 16 frontend routes implemented and building (overview, paths, three discipline pages, papers, experiments, coding lab, projects, benchmarks, progress, portfolio, login/register, lesson viewer).
 - [x] Live HTTP smoke test: register → curriculum → lesson → hidden tests → experiment → evidence → competency; all 13 top-level pages return 200.
 
 ### Phase 2 — Learning engine
 - [x] Markdown lesson content with concept/math/visual/code/experiment/failure/references structure.
+- [x] Full-topic curriculum expansion: **173 lessons across 15 modules** covering every concept listed in the brief (evaluation, agents, benchmarks, infrastructure, RL math/fundamentals/classical/deep/advanced, SFT, preference learning, RLHF, DPO-family, reasoning). Generated from curated authored content by `scripts/build_deep_content.py`; seeded additively so learner evidence is never invalidated.
+- [x] Additional visual endpoint kinds: Monte Carlo running mean and best-of-N curves.
 - [x] Curriculum API: tracks -> modules -> lessons -> exercises (hidden tests never exposed).
 - [x] Subprocess sandbox with AST allow-list, restricted builtins, rlimits, timeout (`core/sandbox.py`).
 - [x] Hidden-test grading with per-test results, stdout capture, attempt history (`core/grader.py`, `api/execution.py`).

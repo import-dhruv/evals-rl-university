@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { get, getToken } from "@/lib/api";
-import { ErrorBox, LevelBar, PageHeader, StatCard } from "@/components/ui";
+import { Badge, Button, ErrorBox, LevelBar, PageHeader, StatCard } from "@/components/ui";
 
 export default function OverviewPage() {
   const [dash, setDash] = useState<any>(null);

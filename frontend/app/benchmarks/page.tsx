@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { get, post, getToken } from "@/lib/api";
-import { ErrorBox, PageHeader } from "@/components/ui";
+import { Badge, Button, ErrorBox, PageHeader } from "@/components/ui";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function BenchmarksPage() {
   const [datasets, setDatasets] = useState<any[]>([]);
@@ -58,7 +60,7 @@ export default function BenchmarksPage() {
           <label className="block text-[11px] text-slate-400">References (one per line)
             <textarea className="input mt-1 min-h-32 font-mono text-[12px]" value={references} onChange={(e) => setReferences(e.target.value)} />
           </label>
-          <button className="btn btn-primary w-full" onClick={run}>Run benchmark</button>
+          <Button className="w-full" onClick={run}>Run benchmark</Button>
           <p className="text-[11px] text-slate-500">Sign in to persist runs with their dataset version and config. Benchmark methodology is in the Evaluation Engineering path.</p>
         </section>
 

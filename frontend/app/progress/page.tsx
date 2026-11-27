@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { get, getToken } from "@/lib/api";
-import { ErrorBox, LevelBar, PageHeader, StatCard } from "@/components/ui";
+import { Badge, Button, ErrorBox, LevelBar, PageHeader, StatCard } from "@/components/ui";
 
 const LEVELS = ["Beginner", "Foundational", "Practitioner", "Advanced Engineer", "Research Engineer", "Research Contributor"];
 
@@ -61,7 +61,7 @@ export default function ProgressPage() {
               <div className="divide-y divide-ink-800">
                 {evidence.map((e) => (
                   <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs">
-                    <span className="font-mono text-accent-blue">{e.kind}</span>
+                    <Badge variant="outline" className="font-mono">{e.kind}</Badge>
                     <span className="text-slate-500">{JSON.stringify(e.payload).slice(0, 120)}</span>
                     <span className="text-slate-600">{new Date(e.created_at).toLocaleString()}</span>
                   </div>

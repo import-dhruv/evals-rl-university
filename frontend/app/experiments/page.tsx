@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { get, post, getToken } from "@/lib/api";
-import { ErrorBox, PageHeader } from "@/components/ui";
+import { Badge, Button, ErrorBox, PageHeader } from "@/components/ui";
+import { Input } from "@/components/ui/input";
 
 export default function ExperimentsPage() {
   return <Suspense fallback={<div className="text-sm text-slate-500">Loading experiments…</div>}><ExperimentsInner /></Suspense>;
@@ -70,9 +71,9 @@ function ExperimentsInner() {
               <div className="label mb-2">Algorithm catalogue</div>
               <div className="space-y-1">
                 {catalogue.map((c) => (
-                  <button key={c.name} onClick={() => choose(c.name)} className={`block w-full rounded-md px-2.5 py-2 text-left text-xs transition ${selected === c.name ? "bg-ink-800 text-slate-100" : "text-slate-400 hover:bg-ink-900"}`}>
-                    <div className="font-medium">{c.title}</div>
-                    <div className="text-[10px] text-slate-600">{c.track} · {c.level}</div>
+                  <button key={c.name} onClick={() => choose(c.name)} className={`block w-full rounded-md px-2.5 py-2 text-left text-xs transition-colors ${selected === c.name ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent/60"}`}>
+                    <div className="flex items-center justify-between gap-2 font-medium"><span>{c.title}</span><Badge variant="muted">{c.track}</Badge></div>
+                    <div className="text-[10px] text-muted-foreground">{c.level}</div>
                   </button>
                 ))}
               </div>
@@ -85,7 +86,7 @@ function ExperimentsInner() {
               <label className="block text-[11px] text-slate-400">Seed
                 <input type="number" className="input mt-1" value={seed} onChange={(e) => setSeed(Number(e.target.value))} />
               </label>
-              <button className="btn btn-primary w-full" onClick={run} disabled={busy}>{busy ? "Running…" : "Run experiment"}</button>
+              <Button className="w-full" onClick={run} disabled={busy}>{busy ? "Running…" : "Run experiment"}</Button>
             </section>
           </div>
 

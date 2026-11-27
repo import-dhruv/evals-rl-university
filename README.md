@@ -4,6 +4,8 @@ An interactive engineering university for AI evaluation, reinforcement learning,
 
 The platform is built around a single rule: **no mastery without evidence**. Passing hidden tests, storing reproducible experiments, writing technical explanations, and producing reproduction reports drive progress — not clicks.
 
+The curriculum contains **173 lessons across 15 modules**, covering every concept in the brief, and the UI is built with shadcn/ui components in a monochrome white-primary / black-secondary theme with Geist fonts and a light/dark toggle.
+
 See [ARCHITECTURE.md](ARCHITECTURE.md) for system design and schema, [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md) for phased scope, and [DEVELOPMENT.md](DEVELOPMENT.md) for honest current status.
 
 ## Live deployment

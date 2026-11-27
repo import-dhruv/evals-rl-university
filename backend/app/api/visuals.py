@@ -74,6 +74,22 @@ def visual(req: VisualRequest):
             steps=int(p.get("steps", 200)),
         )
         return {"kind": kind, "series": out["series"], "metrics": out["metrics"]}
+    if kind == "monte_carlo":
+        out = foundations.monte_carlo_expectation(
+            n=int(p.get("n", 10_000)), distribution=str(p.get("distribution", "uniform")), seed=int(p.get("seed", 0))
+        )
+        return {"kind": kind, "metrics": {k: v for k, v in out.items() if k != "running_mean"}, "series": {"running_mean": out["running_mean"]}}
+    if kind == "best_of_n":
+        n_values = np.arange(1, 33)
+        base_rates = [0.1, 0.3, 0.6]
+        return {
+            "kind": kind,
+            "metrics": {"formula": "pass@k = 1-(1-p)^k"},
+            "series": {
+                "n": n_values.tolist(),
+                "curves": {str(rate): (1 - (1 - rate) ** n_values).round(4).tolist() for rate in base_rates},
+            },
+        }
     if kind == "bandit_curves":
         out = run_algorithm(p.get("algorithm", "epsilon_greedy"), p, int(p.get("seed", 0)))
         return {"kind": kind, "series": out["series"]}

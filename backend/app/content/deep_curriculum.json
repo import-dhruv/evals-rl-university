@@ -1,0 +1,1193 @@
+[
+  {
+    "slug": "foundations",
+    "title": "Module 1 — Foundations of AI Evaluation",
+    "track": "evaluation-engineering",
+    "description": "Deep coverage of Foundations of AI Evaluation.",
+    "lessons": [
+      {
+        "slug": "deterministic-vs-probabilistic-testing",
+        "title": "Deterministic vs probabilistic testing",
+        "markdown_file": "deterministic-vs-probabilistic-testing.md",
+        "visual_type": "confidence_intervals",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "evaluation-datasets",
+        "title": "Evaluation datasets",
+        "markdown_file": "evaluation-datasets.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "test-cases-and-expected-outputs",
+        "title": "Test cases and expected outputs",
+        "markdown_file": "test-cases-and-expected-outputs.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "model-quality-measurement",
+        "title": "Model quality measurement",
+        "markdown_file": "model-quality-measurement.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "reproducibility-in-evaluation",
+        "title": "Reproducibility in evaluation",
+        "markdown_file": "reproducibility-in-evaluation.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "evaluation-reliability",
+        "title": "Evaluation reliability",
+        "markdown_file": "evaluation-reliability.md",
+        "visual_type": "confidence_intervals",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "offline-vs-online-evaluation",
+        "title": "Offline vs online evaluation",
+        "markdown_file": "offline-vs-online-evaluation.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "human-vs-automated-evaluation",
+        "title": "Human vs automated evaluation",
+        "markdown_file": "human-vs-automated-evaluation.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "evaluation-framework-architecture",
+        "title": "Evaluation framework architecture",
+        "markdown_file": "evaluation-framework-architecture.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "confusion-matrix-analysis",
+        "title": "Confusion matrix analysis",
+        "markdown_file": "confusion-matrix-analysis.md",
+        "visual_type": "confusion_matrix",
+        "estimated_minutes": 20
+      }
+    ]
+  },
+  {
+    "slug": "llm-evaluation",
+    "title": "Module 2 — LLM Evaluation",
+    "track": "evaluation-engineering",
+    "description": "Deep coverage of LLM Evaluation.",
+    "lessons": [
+      {
+        "slug": "reference-based-evaluation",
+        "title": "Reference-based evaluation",
+        "markdown_file": "reference-based-evaluation.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "reference-free-evaluation",
+        "title": "Reference-free evaluation",
+        "markdown_file": "reference-free-evaluation.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "pairwise-comparison",
+        "title": "Pairwise comparison",
+        "markdown_file": "pairwise-comparison.md",
+        "visual_type": "preference_curve",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "pointwise-scoring",
+        "title": "Pointwise scoring",
+        "markdown_file": "pointwise-scoring.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "rubric-based-evaluation",
+        "title": "Rubric-based evaluation",
+        "markdown_file": "rubric-based-evaluation.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "model-grading",
+        "title": "Model grading",
+        "markdown_file": "model-grading.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "judge-calibration",
+        "title": "Judge calibration",
+        "markdown_file": "judge-calibration.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "position-bias",
+        "title": "Position bias",
+        "markdown_file": "position-bias.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "verbosity-bias",
+        "title": "Verbosity bias",
+        "markdown_file": "verbosity-bias.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "self-preference-bias",
+        "title": "Self-preference bias",
+        "markdown_file": "self-preference-bias.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "judge-reliability",
+        "title": "Judge reliability",
+        "markdown_file": "judge-reliability.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "human-agreement-measurement",
+        "title": "Human agreement measurement",
+        "markdown_file": "human-agreement-measurement.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "evaluation-contamination",
+        "title": "Evaluation contamination",
+        "markdown_file": "evaluation-contamination.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "benchmark-saturation",
+        "title": "Benchmark saturation",
+        "markdown_file": "benchmark-saturation.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "multi-model-evaluation",
+        "title": "Multi-model evaluation systems",
+        "markdown_file": "multi-model-evaluation.md",
+        "visual_type": "confidence_intervals",
+        "estimated_minutes": 25
+      }
+    ]
+  },
+  {
+    "slug": "agent-evaluation",
+    "title": "Module 3 — Agent Evaluation",
+    "track": "evaluation-engineering",
+    "description": "Deep coverage of Agent Evaluation.",
+    "lessons": [
+      {
+        "slug": "tool-use-evaluation",
+        "title": "Tool-use evaluation",
+        "markdown_file": "tool-use-evaluation.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "function-calling-accuracy",
+        "title": "Function-calling accuracy",
+        "markdown_file": "function-calling-accuracy.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "planning-evaluation",
+        "title": "Planning evaluation",
+        "markdown_file": "planning-evaluation.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "multi-step-task-success",
+        "title": "Multi-step task success",
+        "markdown_file": "multi-step-task-success.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "browser-agent-evaluation",
+        "title": "Browser agent evaluation",
+        "markdown_file": "browser-agent-evaluation.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "coding-agent-evaluation",
+        "title": "Coding agent evaluation",
+        "markdown_file": "coding-agent-evaluation.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "agent-trajectory-evaluation",
+        "title": "Agent trajectory evaluation",
+        "markdown_file": "agent-trajectory-evaluation.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "tool-selection-accuracy",
+        "title": "Tool selection accuracy",
+        "markdown_file": "tool-selection-accuracy.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "memory-evaluation",
+        "title": "Memory evaluation",
+        "markdown_file": "memory-evaluation.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "recovery-from-failures",
+        "title": "Recovery from failures",
+        "markdown_file": "recovery-from-failures.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "multi-agent-coordination",
+        "title": "Multi-agent evaluation",
+        "markdown_file": "multi-agent-coordination.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "long-horizon-evaluation",
+        "title": "Long-horizon task evaluation",
+        "markdown_file": "long-horizon-evaluation.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "environment-based-evaluation",
+        "title": "Environment-based evaluation",
+        "markdown_file": "environment-based-evaluation.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      }
+    ]
+  },
+  {
+    "slug": "benchmark-engineering",
+    "title": "Module 4 — Benchmark Engineering",
+    "track": "evaluation-engineering",
+    "description": "Deep coverage of Benchmark Engineering.",
+    "lessons": [
+      {
+        "slug": "benchmark-design",
+        "title": "Benchmark design",
+        "markdown_file": "benchmark-design.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "dataset-construction",
+        "title": "Dataset construction",
+        "markdown_file": "dataset-construction.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "train-test-contamination",
+        "title": "Train/test contamination",
+        "markdown_file": "train-test-contamination.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "hidden-test-sets",
+        "title": "Hidden test sets",
+        "markdown_file": "hidden-test-sets.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "adversarial-test-cases",
+        "title": "Adversarial test cases",
+        "markdown_file": "adversarial-test-cases.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "synthetic-benchmark-generation",
+        "title": "Synthetic benchmark generation",
+        "markdown_file": "synthetic-benchmark-generation.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "domain-specific-benchmarks",
+        "title": "Domain-specific benchmarks",
+        "markdown_file": "domain-specific-benchmarks.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "benchmark-scoring",
+        "title": "Benchmark scoring",
+        "markdown_file": "benchmark-scoring.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "leaderboards",
+        "title": "Leaderboards and ranking",
+        "markdown_file": "leaderboards.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "benchmark-validity",
+        "title": "Benchmark validity",
+        "markdown_file": "benchmark-validity.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "benchmark-robustness",
+        "title": "Benchmark robustness",
+        "markdown_file": "benchmark-robustness.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      }
+    ]
+  },
+  {
+    "slug": "eval-infrastructure",
+    "title": "Module 5 — Evaluation Infrastructure",
+    "track": "evaluation-engineering",
+    "description": "Deep coverage of Evaluation Infrastructure.",
+    "lessons": [
+      {
+        "slug": "evaluation-pipelines",
+        "title": "Evaluation pipelines",
+        "markdown_file": "evaluation-pipelines.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "distributed-evaluation",
+        "title": "Distributed evaluation",
+        "markdown_file": "distributed-evaluation.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "experiment-tracking",
+        "title": "Experiment tracking",
+        "markdown_file": "experiment-tracking.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "evaluation-orchestration",
+        "title": "Evaluation orchestration",
+        "markdown_file": "evaluation-orchestration.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "caching-in-evaluation",
+        "title": "Caching in evaluation",
+        "markdown_file": "caching-in-evaluation.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "versioning-evaluation-artifacts",
+        "title": "Versioning evaluation artifacts",
+        "markdown_file": "versioning-evaluation-artifacts.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "dataset-management",
+        "title": "Dataset management in production",
+        "markdown_file": "dataset-management.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "model-version-management",
+        "title": "Model version management",
+        "markdown_file": "model-version-management.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "cicd-for-evals",
+        "title": "CI/CD for evaluations",
+        "markdown_file": "cicd-for-evals.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "evaluation-monitoring",
+        "title": "Evaluation monitoring",
+        "markdown_file": "evaluation-monitoring.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "regression-testing",
+        "title": "Evaluation regression testing",
+        "markdown_file": "regression-testing.md",
+        "visual_type": "confidence_intervals",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "production-observability",
+        "title": "Production observability for eval systems",
+        "markdown_file": "production-observability.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      }
+    ]
+  },
+  {
+    "slug": "math-foundations",
+    "title": "Module 1 — Mathematical Foundations",
+    "track": "reinforcement-learning",
+    "description": "Deep coverage of Mathematical Foundations.",
+    "lessons": [
+      {
+        "slug": "probability-theory",
+        "title": "Probability theory for RL",
+        "markdown_file": "probability-theory.md",
+        "visual_type": "monte_carlo",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "conditional-probability",
+        "title": "Conditional probability and Bayes",
+        "markdown_file": "conditional-probability.md",
+        "visual_type": "monte_carlo",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "random-variables",
+        "title": "Random variables and distributions",
+        "markdown_file": "random-variables.md",
+        "visual_type": "monte_carlo",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "markov-chains",
+        "title": "Markov chains",
+        "markdown_file": "markov-chains.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "linear-algebra-for-rl",
+        "title": "Linear algebra for RL",
+        "markdown_file": "linear-algebra-for-rl.md",
+        "visual_type": "none",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "calculus-for-rl",
+        "title": "Calculus for RL",
+        "markdown_file": "calculus-for-rl.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "optimization-methods",
+        "title": "Optimization methods",
+        "markdown_file": "optimization-methods.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "numerical-methods",
+        "title": "Numerical methods",
+        "markdown_file": "numerical-methods.md",
+        "visual_type": "none",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "information-theory",
+        "title": "Information theory",
+        "markdown_file": "information-theory.md",
+        "visual_type": "none",
+        "estimated_minutes": 25
+      }
+    ]
+  },
+  {
+    "slug": "rl-fundamentals",
+    "title": "Module 2 — RL Fundamentals",
+    "track": "reinforcement-learning",
+    "description": "Deep coverage of RL Fundamentals.",
+    "lessons": [
+      {
+        "slug": "agent-environment-interface",
+        "title": "Agent and environment interface",
+        "markdown_file": "agent-environment-interface.md",
+        "visual_type": "none",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "states-actions-rewards",
+        "title": "States, actions and rewards",
+        "markdown_file": "states-actions-rewards.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "policy-and-value-functions",
+        "title": "Policy and value functions",
+        "markdown_file": "policy-and-value-functions.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "return-and-discounting",
+        "title": "Return and discounting",
+        "markdown_file": "return-and-discounting.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "episodes-and-trajectories",
+        "title": "Episodes and trajectories",
+        "markdown_file": "episodes-and-trajectories.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 20
+      }
+    ]
+  },
+  {
+    "slug": "classical-rl",
+    "title": "Module 3 — Classical RL Algorithms",
+    "track": "reinforcement-learning",
+    "description": "Deep coverage of Classical RL Algorithms.",
+    "lessons": [
+      {
+        "slug": "bellman-optimality-operator",
+        "title": "Bellman optimality operator",
+        "markdown_file": "bellman-optimality-operator.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "policy-evaluation",
+        "title": "Policy evaluation",
+        "markdown_file": "policy-evaluation.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "monte-carlo-methods",
+        "title": "Monte Carlo methods",
+        "markdown_file": "monte-carlo-methods.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "temporal-difference-learning",
+        "title": "Temporal difference learning",
+        "markdown_file": "temporal-difference-learning.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "eligibility-traces",
+        "title": "Eligibility traces",
+        "markdown_file": "eligibility-traces.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "n-step-learning",
+        "title": "N-step learning",
+        "markdown_file": "n-step-learning.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "off-policy-vs-on-policy",
+        "title": "On-policy vs off-policy learning",
+        "markdown_file": "off-policy-vs-on-policy.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 20
+      }
+    ]
+  },
+  {
+    "slug": "deep-rl",
+    "title": "Module 4 — Deep Reinforcement Learning",
+    "track": "reinforcement-learning",
+    "description": "Deep coverage of Deep Reinforcement Learning.",
+    "lessons": [
+      {
+        "slug": "neural-network-fundamentals",
+        "title": "Neural network fundamentals",
+        "markdown_file": "neural-network-fundamentals.md",
+        "visual_type": "none",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "function-approximation",
+        "title": "Function approximation in RL",
+        "markdown_file": "function-approximation.md",
+        "visual_type": "none",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "deep-q-network",
+        "title": "Deep Q-network (DQN)",
+        "markdown_file": "deep-q-network.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 35
+      },
+      {
+        "slug": "double-dqn",
+        "title": "Double DQN",
+        "markdown_file": "double-dqn.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "dueling-dqn",
+        "title": "Dueling DQN",
+        "markdown_file": "dueling-dqn.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "prioritized-experience-replay",
+        "title": "Prioritized experience replay",
+        "markdown_file": "prioritized-experience-replay.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "reinforce",
+        "title": "REINFORCE",
+        "markdown_file": "reinforce.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "actor-critic",
+        "title": "Actor-critic methods",
+        "markdown_file": "actor-critic.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "a2c",
+        "title": "Advantage Actor-Critic (A2C)",
+        "markdown_file": "a2c.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "a3c",
+        "title": "Asynchronous Advantage Actor-Critic (A3C)",
+        "markdown_file": "a3c.md",
+        "visual_type": "none",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "trpo",
+        "title": "Trust Region Policy Optimization (TRPO)",
+        "markdown_file": "trpo.md",
+        "visual_type": "ppo_clip",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "ppo-clipped-objective",
+        "title": "PPO clipped objective details",
+        "markdown_file": "ppo-clipped-objective.md",
+        "visual_type": "ppo_clip",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "ddpg",
+        "title": "DDPG",
+        "markdown_file": "ddpg.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "td3",
+        "title": "Twin Delayed DDPG (TD3)",
+        "markdown_file": "td3.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "sac",
+        "title": "Soft Actor-Critic (SAC)",
+        "markdown_file": "sac.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      }
+    ]
+  },
+  {
+    "slug": "advanced-rl",
+    "title": "Module 5 — Advanced RL",
+    "track": "reinforcement-learning",
+    "description": "Deep coverage of Advanced RL.",
+    "lessons": [
+      {
+        "slug": "offline-rl",
+        "title": "Offline RL",
+        "markdown_file": "offline-rl.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "model-based-rl",
+        "title": "Model-based RL",
+        "markdown_file": "model-based-rl.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "model-free-rl",
+        "title": "Model-free RL",
+        "markdown_file": "model-free-rl.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "hierarchical-rl",
+        "title": "Hierarchical RL",
+        "markdown_file": "hierarchical-rl.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "multi-agent-rl",
+        "title": "Multi-agent RL",
+        "markdown_file": "multi-agent-rl.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "distributional-rl",
+        "title": "Distributional RL",
+        "markdown_file": "distributional-rl.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "meta-rl",
+        "title": "Meta-reinforcement learning",
+        "markdown_file": "meta-rl.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "inverse-rl",
+        "title": "Inverse reinforcement learning",
+        "markdown_file": "inverse-rl.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "imitation-learning",
+        "title": "Imitation learning",
+        "markdown_file": "imitation-learning.md",
+        "visual_type": "none",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "contextual-bandits",
+        "title": "Contextual bandits",
+        "markdown_file": "contextual-bandits.md",
+        "visual_type": "bandit_curves",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "reward-shaping",
+        "title": "Reward shaping",
+        "markdown_file": "reward-shaping.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "exploration-strategies",
+        "title": "Exploration strategies in deep RL",
+        "markdown_file": "exploration-strategies.md",
+        "visual_type": "bandit_curves",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "safe-rl",
+        "title": "Safe reinforcement learning",
+        "markdown_file": "safe-rl.md",
+        "visual_type": "none",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "constrained-rl",
+        "title": "Constrained RL and KL budgets",
+        "markdown_file": "constrained-rl.md",
+        "visual_type": "ppo_clip",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "long-horizon-planning",
+        "title": "Long-horizon planning",
+        "markdown_file": "long-horizon-planning.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 30
+      }
+    ]
+  },
+  {
+    "slug": "sft",
+    "title": "Module 1 — Supervised Fine-Tuning",
+    "track": "rlhf-post-training",
+    "description": "Deep coverage of Supervised Fine-Tuning.",
+    "lessons": [
+      {
+        "slug": "pretraining-vs-post-training",
+        "title": "Pretraining vs post-training",
+        "markdown_file": "pretraining-vs-post-training.md",
+        "visual_type": "none",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "instruction-tuning",
+        "title": "Instruction tuning",
+        "markdown_file": "instruction-tuning.md",
+        "visual_type": "none",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "dataset-preparation-for-sft",
+        "title": "Dataset preparation for SFT",
+        "markdown_file": "dataset-preparation-for-sft.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "tokenization",
+        "title": "Tokenization",
+        "markdown_file": "tokenization.md",
+        "visual_type": "none",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "fine-tuning-objectives",
+        "title": "Fine-tuning objectives",
+        "markdown_file": "fine-tuning-objectives.md",
+        "visual_type": "none",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "training-pipelines",
+        "title": "SFT training pipelines",
+        "markdown_file": "training-pipelines.md",
+        "visual_type": "none",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "evaluation-after-fine-tuning",
+        "title": "Evaluation after fine-tuning",
+        "markdown_file": "evaluation-after-fine-tuning.md",
+        "visual_type": "dashboard",
+        "estimated_minutes": 25
+      }
+    ]
+  },
+  {
+    "slug": "preference-learning",
+    "title": "Module 2 — Human Feedback and Preference Learning",
+    "track": "rlhf-post-training",
+    "description": "Deep coverage of Human Feedback and Preference Learning.",
+    "lessons": [
+      {
+        "slug": "preference-data-collection",
+        "title": "Preference data collection",
+        "markdown_file": "preference-data-collection.md",
+        "visual_type": "preference_curve",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "preference-datasets",
+        "title": "Preference datasets",
+        "markdown_file": "preference-datasets.md",
+        "visual_type": "preference_curve",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "pairwise-comparisons-for-preferences",
+        "title": "Pairwise comparisons in preference learning",
+        "markdown_file": "pairwise-comparisons-for-preferences.md",
+        "visual_type": "preference_curve",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "preference-optimization",
+        "title": "Preference optimization families",
+        "markdown_file": "preference-optimization.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "human-annotation-quality",
+        "title": "Human annotation quality",
+        "markdown_file": "human-annotation-quality.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "inter-annotator-agreement",
+        "title": "Inter-annotator agreement",
+        "markdown_file": "inter-annotator-agreement.md",
+        "visual_type": "judge_bias",
+        "estimated_minutes": 20
+      }
+    ]
+  },
+  {
+    "slug": "rlhf-algorithms",
+    "title": "Module 3 — RLHF Algorithms",
+    "track": "rlhf-post-training",
+    "description": "Deep coverage of RLHF Algorithms.",
+    "lessons": [
+      {
+        "slug": "classical-rlhf-pipeline",
+        "title": "Classical RLHF pipeline",
+        "markdown_file": "classical-rlhf-pipeline.md",
+        "visual_type": "rlhf_flow",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "reward-models-in-rlhf",
+        "title": "Reward models in RLHF",
+        "markdown_file": "reward-models-in-rlhf.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "ppo-for-language-models",
+        "title": "PPO for language models",
+        "markdown_file": "ppo-for-language-models.md",
+        "visual_type": "ppo_clip",
+        "estimated_minutes": 35
+      },
+      {
+        "slug": "reference-policies",
+        "title": "Reference policies and KL anchoring",
+        "markdown_file": "reference-policies.md",
+        "visual_type": "ppo_clip",
+        "estimated_minutes": 20
+      },
+      {
+        "slug": "value-models",
+        "title": "Value models in RLHF",
+        "markdown_file": "value-models.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "advantage-estimation",
+        "title": "Advantage estimation",
+        "markdown_file": "advantage-estimation.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "reward-hacking-detection",
+        "title": "Reward hacking detection",
+        "markdown_file": "reward-hacking-detection.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 25
+      }
+    ]
+  },
+  {
+    "slug": "modern-preference-optimization",
+    "title": "Module 4 — Modern Preference Optimization",
+    "track": "rlhf-post-training",
+    "description": "Deep coverage of Modern Preference Optimization.",
+    "lessons": [
+      {
+        "slug": "ipo",
+        "title": "Identity-PO (IPO)",
+        "markdown_file": "ipo.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "kto",
+        "title": "KTO: Kahneman-Tversky optimization",
+        "markdown_file": "kto.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "orpo",
+        "title": "ORPO: odds ratio preference optimization",
+        "markdown_file": "orpo.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "simpo",
+        "title": "SimPO: simple preference optimization",
+        "markdown_file": "simpo.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "grpo",
+        "title": "Group Relative Policy Optimization (GRPO)",
+        "markdown_file": "grpo.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "rloo",
+        "title": "RLOO: REINFORCE Leave-One-Out",
+        "markdown_file": "rloo.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "rejection-sampling",
+        "title": "Rejection sampling",
+        "markdown_file": "rejection-sampling.md",
+        "visual_type": "best_of_n",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "best-of-n-sampling",
+        "title": "Best-of-N sampling",
+        "markdown_file": "best-of-n-sampling.md",
+        "visual_type": "best_of_n",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "online-preference-optimization",
+        "title": "Online preference optimization",
+        "markdown_file": "online-preference-optimization.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 30
+      }
+    ]
+  },
+  {
+    "slug": "reasoning-models",
+    "title": "Module 5 — Reasoning Models and RL",
+    "track": "rlhf-post-training",
+    "description": "Deep coverage of Reasoning Models and RL.",
+    "lessons": [
+      {
+        "slug": "reasoning-traces",
+        "title": "Reasoning traces",
+        "markdown_file": "reasoning-traces.md",
+        "visual_type": "rlhf_flow",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "outcome-supervision",
+        "title": "Outcome supervision (ORM)",
+        "markdown_file": "outcome-supervision.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "process-supervision",
+        "title": "Process supervision (PRM)",
+        "markdown_file": "process-supervision.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "rule-based-rewards",
+        "title": "Rule-based reward functions",
+        "markdown_file": "rule-based-rewards.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "math-reasoning-evaluation",
+        "title": "Math reasoning evaluation",
+        "markdown_file": "math-reasoning-evaluation.md",
+        "visual_type": "per_case_table",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "code-reasoning-evaluation",
+        "title": "Code reasoning evaluation",
+        "markdown_file": "code-reasoning-evaluation.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "grpo-training",
+        "title": "GRPO training workflow",
+        "markdown_file": "grpo-training.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 35
+      },
+      {
+        "slug": "sampling-strategies",
+        "title": "Sampling strategies at training and inference",
+        "markdown_file": "sampling-strategies.md",
+        "visual_type": "best_of_n",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "long-reasoning-trajectories",
+        "title": "Long reasoning trajectories",
+        "markdown_file": "long-reasoning-trajectories.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "test-time-compute",
+        "title": "Test-time compute scaling",
+        "markdown_file": "test-time-compute.md",
+        "visual_type": "best_of_n",
+        "estimated_minutes": 25
+      },
+      {
+        "slug": "search-and-verification",
+        "title": "Search and verification",
+        "markdown_file": "search-and-verification.md",
+        "visual_type": "best_of_n",
+        "estimated_minutes": 30
+      },
+      {
+        "slug": "reward-model-limitations",
+        "title": "Limitations of reward models",
+        "markdown_file": "reward-model-limitations.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 25
+      }
+    ]
+  }
+]

@@ -3,43 +3,87 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: dark;
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 0 0% 93%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 87%;
+    --input: 0 0% 87%;
+    --ring: 0 0% 0%;
+    --radius: 0.55rem;
+  }
+
+  .dark {
+    /* Monochrome research lab: white is primary, black is secondary. */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6.5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 0%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 19%;
+    --input: 0 0% 19%;
+    --ring: 0 0% 100%;
+  }
+
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+  ::selection { @apply bg-primary text-primary-foreground; }
 }
 
-body {
-  background: #0b0d10;
-  color: #e7ebf0;
-  font-feature-settings: "cv11", "ss01";
+@layer base {
+  * { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
 }
 
-::selection {
-  background: #2c3f6b;
+/* Compatibility classes so existing views inherit the shadcn token system. */
+@layer components {
+  .card { @apply rounded-lg border border-border bg-card text-card-foreground; }
+  .muted { @apply text-muted-foreground; }
+  .label { @apply text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground; }
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-border bg-secondary px-3 py-1.5 text-sm font-medium text-secondary-foreground shadow-sm transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50; }
+  .btn-primary { @apply border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground; }
+  .input { @apply flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50; }
+  .tag { @apply inline-flex items-center rounded-md border border-border bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground; }
 }
 
-/* Scrollbar */
-* { scrollbar-width: thin; scrollbar-color: #35404b transparent; }
-::-webkit-scrollbar { width: 9px; height: 9px; }
-::-webkit-scrollbar-thumb { background: #35404b; border-radius: 6px; }
-::-webkit-scrollbar-track { background: transparent; }
-
-.prose-lab { @apply text-[15px] leading-7 text-slate-300; }
-.prose-lab h2 { @apply mt-9 mb-3 text-xl font-semibold tracking-tight text-slate-100 first:mt-0; }
-.prose-lab h3 { @apply mt-6 mb-2 text-base font-semibold text-slate-100; }
+.prose-lab { @apply text-[15px] leading-7 text-foreground/80; }
+.prose-lab h2 { @apply mt-9 mb-3 border-b border-border pb-2 text-xl font-semibold tracking-tight text-foreground first:mt-0; }
+.prose-lab h3 { @apply mt-6 mb-2 text-base font-semibold text-foreground; }
 .prose-lab p { @apply my-3; }
-.prose-lab strong { @apply font-semibold text-slate-100; }
-.prose-lab code { @apply rounded bg-ink-800 px-1.5 py-0.5 font-mono text-[13px] text-accent-blue; }
-.prose-lab pre { @apply my-4 overflow-x-auto rounded-lg border border-ink-700 bg-ink-950 p-4 text-[13px] leading-6; }
-.prose-lab pre code { @apply bg-transparent p-0 text-slate-300; }
+.prose-lab strong { @apply font-semibold text-foreground; }
+.prose-lab code { @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[13px] text-foreground; }
+.prose-lab pre { @apply my-4 overflow-x-auto rounded-lg border border-border bg-secondary p-4 text-[13px] leading-6 text-secondary-foreground; }
+.prose-lab pre code { @apply bg-transparent p-0; }
 .prose-lab ul { @apply my-3 list-disc space-y-1 pl-6; }
 .prose-lab ol { @apply my-3 list-decimal space-y-1 pl-6; }
-.prose-lab a { @apply text-accent-blue underline underline-offset-2; }
+.prose-lab li { @apply pl-1; }
+.prose-lab a { @apply underline underline-offset-4; }
+.prose-lab blockquote { @apply my-4 border-l-2 border-border pl-4 italic text-muted-foreground; }
 .prose-lab .katex-display { @apply my-5 overflow-x-auto py-1; }
-
-.card { @apply rounded-xl border border-ink-700 bg-ink-900; }
-.muted { @apply text-slate-400; }
-.label { @apply text-xs font-medium uppercase tracking-widest text-slate-500; }
-.btn { @apply inline-flex items-center justify-center rounded-md border border-ink-600 bg-ink-800 px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:bg-ink-700 disabled:cursor-not-allowed disabled:opacity-50; }
-.btn-primary { @apply border-transparent bg-accent-blue text-ink-950 hover:bg-blue-400; }
-.input { @apply w-full rounded-md border border-ink-600 bg-ink-950 px-3 py-2 text-sm text-slate-100 outline-none placeholder:text-slate-600 focus:border-accent-blue; }
-.tag { @apply rounded-full border border-ink-600 bg-ink-800 px-2 py-0.5 text-[11px] font-medium text-slate-400; }

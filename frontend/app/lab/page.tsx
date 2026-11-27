@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { get, post, getToken } from "@/lib/api";
-import { ErrorBox, PageHeader } from "@/components/ui";
+import { Badge, Button, ErrorBox, PageHeader } from "@/components/ui";
 
 const Editor = dynamic(() => import("@monaco-editor/react"), { ssr: false, loading: () => <div className="h-80 animate-pulse rounded bg-ink-950" /> });
 
@@ -54,7 +54,7 @@ export default function LabPage() {
         <section className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-ink-700 px-4 py-3">
             <span className="font-mono text-xs text-slate-400">playground.py</span>
-            <button className="btn btn-primary" onClick={run} disabled={busy || !getToken()}>{busy ? "Running…" : "Run code"}</button>
+            <Button size="sm" onClick={run} disabled={busy || !getToken()}>{busy ? "Running…" : "Run code"}</Button>
           </div>
           <Editor height="420px" defaultLanguage="python" theme="vs-dark" value={code} onChange={(v) => setCode(v || "")}
             options={{ minimap: { enabled: false }, fontSize: 13, automaticLayout: true, scrollBeyondLastLine: false, padding: { top: 12 } }} />
