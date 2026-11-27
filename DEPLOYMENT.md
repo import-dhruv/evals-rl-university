@@ -7,7 +7,7 @@
 | Web (Next.js 14) | https://evals-rl-university-web.vercel.app | `evals-rl-university-web` | `frontend` |
 | API (FastAPI) | https://evals-rl-university-api.vercel.app | `evals-rl-university-api` | `backend` |
 
-Repository: https://github.com/import-dhruv/evals-rl-university (branch `main`, pushes auto-deploy both projects).
+Repository: https://github.com/import-dhruv/evals-rl-university (branch `main`, pushes auto-deploy both projects). Both Vercel projects have their **Root Directory** explicitly set (`frontend` and `backend` respectively) so Git-triggered builds use the right subdirectory, not the repository root.
 
 ## How it is wired
 
