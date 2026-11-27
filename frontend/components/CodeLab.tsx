@@ -1,0 +1,107 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useState } from "react";
+import { post } from "@/lib/api";
+
+const Editor = dynamic(() => import("@monaco-editor/react"), {
+  ssr: false,
+  loading: () => <div className="h-64 animate-pulse rounded bg-ink-950" />,
+});
+
+export default function CodeLab({ exercise, lessonId, onEvidence }: {
+  exercise: any; lessonId: string; onEvidence?: () => void;
+}) {
+  const [code, setCode] = useState<string>(exercise.starter_code);
+  const [result, setResult] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [showHint, setShowHint] = useState(false);
+  const [explanation, setExplanation] = useState("");
+  const [explainState, setExplainState] = useState<string | null>(null);
+
+  async function runTests() {
+    setBusy(true); setError(null); setResult(null);
+    try {
+      const r = await post(`/api/execution/exercise/${exercise.id}`, { exercise_id: exercise.id, code });
+      setResult(r);
+      if (r.passed) onEvidence?.();
+    } catch (e) { setError((e as Error).message); }
+    finally { setBusy(false); }
+  }
+
+  async function submitExplanation() {
+    setBusy(true);
+    try {
+      await post("/api/progress/explanation", { lesson_id: lessonId, text: explanation });
+      setExplainState("Explanation saved as evidence.");
+      onEvidence?.();
+    } catch (e) { setExplainState((e as Error).message); }
+    finally { setBusy(false); }
+  }
+
+  return (
+    <section className="card overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-700 px-5 py-3.5">
+        <div>
+          <div className="label mb-1">Coding exercise · {exercise.difficulty} · {exercise.test_count} hidden tests</div>
+          <h2 className="text-sm font-semibold text-slate-200">{exercise.title}</h2>
+        </div>
+        <div className="flex gap-2">
+          <button className="btn" onClick={() => { setCode(exercise.starter_code); setResult(null); }}>Reset</button>
+          <button className="btn btn-primary" onClick={runTests} disabled={busy}>{busy ? "Running…" : "Run hidden tests"}</button>
+        </div>
+      </div>
+
+      <div className="border-b border-ink-700 bg-ink-950 px-5 py-4 text-sm leading-6 text-slate-400">{exercise.prompt}</div>
+
+      <div className="grid lg:grid-cols-[1.5fr_1fr]">
+        <div className="border-b border-ink-700 lg:border-b-0 lg:border-r">
+          <Editor
+            height="340px"
+            defaultLanguage="python"
+            theme="vs-dark"
+            value={code}
+            onChange={(v) => setCode(v || "")}
+            options={{ minimap: { enabled: false }, fontSize: 13, lineNumbersMinChars: 3, scrollBeyondLastLine: false, automaticLayout: true, padding: { top: 12 } }}
+          />
+        </div>
+        <div className="p-4">
+          <div className="label mb-2">Test results</div>
+          {!result && !error && <p className="text-xs text-slate-600">Run the tests to see per-case results. Hidden test code is never returned to the browser.</p>}
+          {error && <p className="text-xs text-accent-red">{error}</p>}
+          {result && (
+            <div className="space-y-2">
+              <div className={`rounded-md border px-3 py-2 text-sm ${result.passed ? "border-accent-green/30 bg-accent-green/5 text-accent-green" : "border-accent-red/30 bg-accent-red/5 text-accent-red"}`}>
+                {result.passed ? "All hidden tests passed — evidence recorded." : "Tests failed. Inspect the cases below."}
+              </div>
+              {result.error && <pre className="max-h-32 overflow-auto rounded bg-ink-950 p-2 font-mono text-[11px] text-accent-red">{result.error}</pre>}
+              {result.results?.map((t: any, i: number) => (
+                <div key={i} className="flex gap-2 rounded bg-ink-950 px-2.5 py-1.5 font-mono text-[11px]">
+                  <span className={t.passed ? "text-accent-green" : "text-accent-red"}>{t.passed ? "✓" : "✗"}</span>
+                  <span className="text-slate-300">{t.name}</span>
+                  {t.error && <span className="truncate text-slate-500">{t.error}</span>}
+                </div>
+              ))}
+              {result.stdout && <pre className="max-h-32 overflow-auto rounded bg-ink-950 p-2 font-mono text-[11px] text-slate-400">{result.stdout}</pre>}
+            </div>
+          )}
+          <div className="mt-4 border-t border-ink-800 pt-3">
+            <button className="btn w-full" onClick={() => setShowHint(!showHint)}>{showHint ? "Hide hint" : "Show a hint"}</button>
+            {showHint && <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-slate-400">{exercise.hints?.map((h: string, i: number) => <li key={i}>{h}</li>)}</ul>}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-ink-700 p-5">
+        <div className="label mb-1.5">Technical explanation (required for foundational evidence)</div>
+        <p className="mb-3 text-xs text-slate-500">In your own words: what does this algorithm compute, why does it work, and what failed during your implementation?</p>
+        <textarea className="input min-h-24" value={explanation} onChange={(e) => setExplanation(e.target.value)} placeholder="Explain the mechanics, not the definition…" />
+        <div className="mt-2 flex items-center gap-3">
+          <button className="btn" onClick={submitExplanation} disabled={busy || explanation.trim().length < 40}>Save explanation</button>
+          {explainState && <span className="text-xs text-accent-green">{explainState}</span>}
+        </div>
+      </div>
+    </section>
+  );
+}

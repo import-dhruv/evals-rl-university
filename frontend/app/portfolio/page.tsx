@@ -1,0 +1,29 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { get, getToken } from "@/lib/api";
+import { Markdown, PageHeader } from "@/components/ui";
+
+export default function PortfolioPage() {
+  const [report, setReport] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!getToken()) return;
+    get("/api/progress/portfolio").then(setReport).catch((e) => setError(e.message));
+  }, []);
+
+  return (
+    <div>
+      <PageHeader eyebrow="Research portfolio" title="Your documented work" description="Generated from stored evidence, experiments, reproductions and explanations. Copy it into your own repository and extend it." />
+      {error && <p className="mb-4 text-sm text-accent-red">{error}</p>}
+      {!getToken() ? <div className="card p-6 text-sm text-slate-400"><Link href="/login" className="text-accent-blue">Sign in</Link> to generate your portfolio.</div> : report ? (
+        <div className="card p-6 sm:p-8">
+          <div className="label mb-4">{report.evidence_count} evidence records included</div>
+          <Markdown>{report.markdown}</Markdown>
+        </div>
+      ) : <p className="text-sm text-slate-500">Generating report…</p>}
+    </div>
+  );
+}
