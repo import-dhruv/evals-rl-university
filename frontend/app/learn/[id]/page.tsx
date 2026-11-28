@@ -70,6 +70,7 @@ export default function LessonPage() {
               </div>
               <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{lesson.title}</h1>
               <p className="text-sm text-muted-foreground">{lesson.estimated_minutes} min · read → observe → implement → test → experiment → explain</p>
+              <p className="text-xs text-muted-foreground">New to the theory? <Link className="underline" href="/first-principles">Start with First Principles</Link> — every idea built from everyday examples.</p>
             </div>
             <Button asChild variant="outline" size="sm"><Link href="/paths"><ArrowLeft className="h-4 w-4" /> All paths</Link></Button>
           </div>

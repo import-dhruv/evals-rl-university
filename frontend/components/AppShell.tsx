@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   BookOpenText, Boxes, ChartNoAxesCombined, ChevronRight, CircleHelp, FlaskConical,
-  FolderGit2, Gauge, LibraryBig, ListTodo, LogOut, Menu, Moon, Network, Route, SquareTerminal, Sun,
+  FolderGit2, Gauge, LibraryBig, ListTodo, LogOut, Menu, Moon, Network, Route, Sparkles, SquareTerminal, Sun,
 } from "lucide-react";
 import { api, get, getToken, setToken, type User } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ const NAV = [
     { href: "/paths", label: "Learning Paths", icon: Route },
   ] },
   { group: "Disciplines", items: [
+    { href: "/first-principles", label: "First Principles", icon: Sparkles },
     { href: "/evals", label: "Evals Engineering", icon: FlaskConical },
     { href: "/rl", label: "Reinforcement Learning", icon: Network },
     { href: "/rlhf", label: "RLHF & Post-Training", icon: Boxes },

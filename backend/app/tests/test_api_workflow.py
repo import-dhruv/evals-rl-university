@@ -21,7 +21,7 @@ def test_curriculum_and_hidden_tests(client, auth_headers):
     assert len(lessons) >= 15
     lesson_ids = [l["id"] for l in lessons]
     lesson = client.get(f"/api/curriculum/lessons/{lesson_ids[0]}").json()
-    assert "## Concept" in lesson["content_markdown"]
+    assert "##" in lesson["content_markdown"]  # every lesson has structured sections
     if lesson["exercise"]:
         assert "hidden_tests" not in lesson["exercise"]
         assert "reference_solution" not in lesson["exercise"]

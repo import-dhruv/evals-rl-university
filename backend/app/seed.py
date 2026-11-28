@@ -703,6 +703,44 @@ def seed_projects(db: Session) -> None:
     db.commit()
 
 
+def seed_first_principles(db: Session) -> None:
+    path = CONTENT / "first_principles.json"
+    if not path.exists():
+        return
+    track = db.query(Track).filter(Track.slug == "first-principles").first()
+    if track is None:
+        track = Track(
+            slug="first-principles", title="Track 0 — First Principles", order_index=-1,
+            description="Start here. Every idea is built from everyday examples with no assumed mathematics.",
+            color="#ffffff",
+        )
+        db.add(track)
+        db.flush()
+    for spec in json.loads(path.read_text(encoding="utf-8")):
+        module = db.query(Module).filter(Module.track_id == track.id, Module.slug == spec["slug"]).first()
+        if module is None:
+            module = Module(
+                track_id=track.id, slug=spec["slug"], title=spec["title"],
+                description=spec["description"], order_index=0, status="active",
+            )
+            db.add(module)
+            db.flush()
+        for entry in spec["lessons"]:
+            if db.query(Lesson).filter(Lesson.module_id == module.id, Lesson.slug == entry["slug"]).first():
+                continue
+            markdown_path = LESSONS / entry["markdown_file"]
+            if not markdown_path.exists():
+                continue
+            db.add(Lesson(
+                module_id=module.id, slug=entry["slug"], title=entry["title"],
+                order_index=spec["lessons"].index(entry),
+                content_markdown=markdown_path.read_text(encoding="utf-8"),
+                visual_type=entry["visual_type"], prerequisites=[],
+                estimated_minutes=entry["estimated_minutes"], status="active",
+            ))
+    db.commit()
+
+
 def seed_tasks(db: Session) -> None:
     if db.query(Task).count() > 0:
         return
@@ -723,6 +761,7 @@ def seed_all() -> None:
     db = SessionLocal()
     try:
         seed_curriculum(db)
+        seed_first_principles(db)
         seed_deep_curriculum(db)
         seed_deep_dives(db)
         seed_datasets(db)

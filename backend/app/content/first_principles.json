@@ -1,0 +1,122 @@
+[
+  {
+    "track": "first-principles",
+    "slug": "from-zero",
+    "title": "Track 0 — First Principles",
+    "description": "Start here if you want to truly understand. Every idea is built from everyday examples, with no assumed mathematics.",
+    "lessons": [
+      {
+        "slug": "fp-counting-probability",
+        "title": "1. A bag of marbles: counting, chance and probability",
+        "markdown_file": "fp-counting-probability.md",
+        "visual_type": "none",
+        "estimated_minutes": 35
+      },
+      {
+        "slug": "fp-averages-variance",
+        "title": "2. Averages, surprises and why one try is not enough",
+        "markdown_file": "fp-averages-variance.md",
+        "visual_type": "monte_carlo",
+        "estimated_minutes": 40
+      },
+      {
+        "slug": "fp-functions-models",
+        "title": "3. Functions and models: machines that turn inputs into answers",
+        "markdown_file": "fp-functions-models.md",
+        "visual_type": "none",
+        "estimated_minutes": 35
+      },
+      {
+        "slug": "fp-gradients",
+        "title": "4. Gradients: finding downhill in a foggy landscape",
+        "markdown_file": "fp-gradients.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 45
+      },
+      {
+        "slug": "fp-decisions-uncertainty",
+        "title": "5. Choosing when you are not sure: bandits and exploration",
+        "markdown_file": "fp-decisions-uncertainty.md",
+        "visual_type": "bandit_curves",
+        "estimated_minutes": 45
+      },
+      {
+        "slug": "fp-states-markov",
+        "title": "6. States and memory: the Markov idea",
+        "markdown_file": "fp-states-markov.md",
+        "visual_type": "none",
+        "estimated_minutes": 40
+      },
+      {
+        "slug": "fp-rewards-goals",
+        "title": "7. Rewards and goals: what does 'better' mean?",
+        "markdown_file": "fp-rewards-goals.md",
+        "visual_type": "reward_hacking",
+        "estimated_minutes": 40
+      },
+      {
+        "slug": "fp-bellman",
+        "title": "8. The Bellman equation: today's choice and tomorrow's value",
+        "markdown_file": "fp-bellman.md",
+        "visual_type": "q_heatmap",
+        "estimated_minutes": 50
+      },
+      {
+        "slug": "fp-learning-returns",
+        "title": "9. Learning from experience: Monte Carlo and TD",
+        "markdown_file": "fp-learning-returns.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 45
+      },
+      {
+        "slug": "fp-q-sarsa",
+        "title": "10. Q-learning and SARSA: two ways to learn from mistakes",
+        "markdown_file": "fp-q-sarsa.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 45
+      },
+      {
+        "slug": "fp-neural-networks",
+        "title": "11. Neural networks: tiny switches that learn",
+        "markdown_file": "fp-neural-networks.md",
+        "visual_type": "none",
+        "estimated_minutes": 50
+      },
+      {
+        "slug": "fp-policy-gradients",
+        "title": "12. Policy gradients: learning by praise and blame",
+        "markdown_file": "fp-policy-gradients.md",
+        "visual_type": "gd_path",
+        "estimated_minutes": 50
+      },
+      {
+        "slug": "fp-kl-ppo",
+        "title": "13. Staying close to a good teacher: KL and PPO",
+        "markdown_file": "fp-kl-ppo.md",
+        "visual_type": "ppo_clip",
+        "estimated_minutes": 50
+      },
+      {
+        "slug": "fp-preferences-rlhf",
+        "title": "14. Learning from preferences: reward models, DPO and GRPO",
+        "markdown_file": "fp-preferences-rlhf.md",
+        "visual_type": "dpo_shift",
+        "estimated_minutes": 55
+      },
+      {
+        "slug": "fp-evaluation",
+        "title": "15. How do we know it works? Evaluation from first principles",
+        "markdown_file": "fp-evaluation.md",
+        "visual_type": "confidence_intervals",
+        "estimated_minutes": 45
+      },
+      {
+        "slug": "fp-agents-long-tasks",
+        "title": "16. Agents, tools and long tasks: reliability from first principles",
+        "markdown_file": "fp-agents-long-tasks.md",
+        "visual_type": "trajectory",
+        "estimated_minutes": 50
+      }
+    ]
+  }
+]
