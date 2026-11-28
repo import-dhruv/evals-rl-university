@@ -28,6 +28,7 @@ def task_dto(task: Task, progress: TaskProgress | None = None) -> dict:
 @router.get("/")
 def list_tasks(
     role: str = "", category: str = "", level: str = "", q: str = "",
+    limit: int = 100, offset: int = 0,
     db: Session = Depends(get_db), user: User | None = Depends(optional_user),
 ):
     query = db.query(Task)
@@ -42,12 +43,18 @@ def list_tasks(
         query = query.filter(
             or_(func.lower(Task.title).like(like), func.lower(Task.description).like(like))
         )
-    tasks = query.order_by(Task.category, Task.level, Task.title).all()
+    total = query.count()
+    limit = max(1, min(limit, 500))
+    offset = max(0, offset)
+    tasks = query.order_by(Task.title).offset(offset).limit(limit).all()
     progress = {}
     if user:
         for row in db.query(TaskProgress).filter(TaskProgress.user_id == user.id).all():
             progress[row.task_id] = row
-    return [task_dto(t, progress.get(t.id)) for t in tasks]
+    return {
+        "items": [task_dto(t, progress.get(t.id)) for t in tasks],
+        "total": total, "limit": limit, "offset": offset,
+    }
 
 
 @router.get("/progress")
@@ -61,6 +68,12 @@ def task_progress_summary(db: Session = Depends(get_db), user: User = Depends(cu
         if task and row.status == "done":
             by_role[task.role] = by_role.get(task.role, 0) + 1
     return {"statuses": by_status, "done_by_role": by_role, "tracked": len(rows)}
+
+
+@router.get("/categories")
+def task_categories(db: Session = Depends(get_db)):
+    rows = db.query(Task.category).distinct().order_by(Task.category).all()
+    return [row[0] for row in rows]
 
 
 @router.put("/{task_id}")

@@ -707,9 +707,13 @@ def seed_tasks(db: Session) -> None:
     if db.query(Task).count() > 0:
         return
     path = CONTENT / "tasks.json"
-    if not path.exists():
-        return
-    for record in json.loads(path.read_text(encoding="utf-8")):
+    curated = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    from .content.task_generator import generate_tasks
+
+    # Exactly 10,000 tasks: curated backlog first, then deterministic
+    # algorithm × environment × engineering-operation combinations.
+    generated = list(generate_tasks(max(0, 10_000 - len(curated))))
+    for record in curated + generated:
         db.add(Task(**record))
     db.commit()
 

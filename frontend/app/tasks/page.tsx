@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Check, Circle, ListTodo, Search, Square } from "lucide-react";
 import { get, put, getToken } from "@/lib/api";
@@ -28,6 +28,9 @@ const STATUS_STYLE: Record<string, string> = {
 export default function TasksPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [summary, setSummary] = useState<any>(null);
+  const [total, setTotal] = useState(0);
+  const [allCategories, setAllCategories] = useState<string[]>([]);
+  const offsetRef = useRef(0);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -36,15 +39,22 @@ export default function TasksPage() {
   const [draft, setDraft] = useState({ status: "todo", evidence: "", notes: "" });
   const [saving, setSaving] = useState(false);
 
-  const load = useCallback(() => {
-    const params = new URLSearchParams({ role: "", category, level, q: query });
-    get<Task[]>(`/api/tasks/?${params}`).then(setTasks).catch((e) => setError(e.message));
+  const load = useCallback(async (reset: boolean) => {
+    if (reset) offsetRef.current = 0;
+    const params = new URLSearchParams({ role: "", category, level, q: query, limit: "100", offset: String(offsetRef.current) });
+    try {
+      const data = await get<{ items: Task[]; total: number }>(`/api/tasks/?${params}`);
+      setTasks((prev) => reset ? data.items : [...prev, ...data.items]);
+      setTotal(data.total);
+      offsetRef.current += data.items.length;
+    } catch (e) { setError((e as Error).message); }
     if (getToken()) get("/api/tasks/progress").then(setSummary).catch(() => {});
   }, [category, level, query]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => { load(true); }, [load]);
+  useEffect(() => { get<string[]>("/api/tasks/categories").then(setAllCategories).catch(() => {}); }, []);
 
-  const categories = useMemo(() => Array.from(new Set(tasks.map((t) => t.category))).sort(), [tasks]);
+  const categories = allCategories;
   const grouped = useMemo(() => {
     const map = new Map<string, Task[]>();
     for (const t of tasks) map.set(t.category, [...(map.get(t.category) || []), t]);
@@ -62,7 +72,7 @@ export default function TasksPage() {
     try {
       await put(`/api/tasks/${active.id}`, draft);
       setActive(null);
-      load();
+      load(true);
     } catch (e) { setError((e as Error).message); }
     finally { setSaving(false); }
   }
@@ -108,7 +118,7 @@ export default function TasksPage() {
     <div>
       <PageHeader eyebrow="Career backlog" title="RL Engineer & Researcher Task Board"
         description="Every practical and research task in this field, organised by role and category. Completion requires an evidence artifact — never a click."
-        action={<Badge variant="outline" className="font-mono">{tasks.length} tasks</Badge>} />
+        action={<Badge variant="outline" className="font-mono">{total.toLocaleString()} tasks</Badge>} />
       <ErrorBox message={error} />
       {!getToken() && (
         <div className="mb-5 rounded-md border border-border bg-muted/30 px-4 py-3 text-sm">
@@ -136,6 +146,11 @@ export default function TasksPage() {
           <option value="">All levels</option>
           {["beginner", "intermediate", "advanced", "research-grade"].map((l) => <option key={l}>{l}</option>)}
         </select>
+      </div>
+
+      <div className="mb-4 flex items-center justify-between text-xs text-muted-foreground">
+        <span>Showing {tasks.length.toLocaleString()} of {total.toLocaleString()} tasks</span>
+        {tasks.length < total && <Button variant="outline" size="sm" onClick={() => load(false)}>Load more</Button>}
       </div>
 
       <Tabs defaultValue="all">

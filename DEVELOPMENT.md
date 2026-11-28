@@ -28,7 +28,7 @@ Living record of what is built, what is honest scaffolding, and what comes next.
 - [x] Append-only evidence ledger and gated competency computation (`api/progress.py`).
 - [x] Explanation/reflection evidence required alongside passing tests.
 - [x] Portfolio report generated from real evidence.
-- [x] Task Board: 105 curated RL engineer (57) and RL researcher (48) tasks across 16 categories, with role/level/category/search filters, per-user status, evidence-required completion, progress summary and a `/tasks` shadcn page in the navigation. Completion writes an evidence record; click-only completion is rejected.
+- [x] Task Board: exactly **10,000 tasks** — 105 curated plus 9,895 deterministic combinations of algorithm × environment × engineering operation across 34 categories, with role/level/category/search filters, server-side pagination (100 per page with Load more), per-user status, evidence-required completion, progress summary and a `/tasks` shadcn page in the navigation. Completion writes an evidence record; click-only completion is rejected.
 
 ### Phase 3 — Evals laboratory
 - [x] Metrics: accuracy, precision, recall, F1, exact match, confusion matrix (`labs/metrics.py`).
