@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   BookOpenText, Boxes, ChartNoAxesCombined, ChevronRight, CircleHelp, FlaskConical,
-  FolderGit2, Gauge, LibraryBig, LogOut, Menu, Moon, Network, Route, SquareTerminal, Sun,
+  FolderGit2, Gauge, LibraryBig, ListTodo, LogOut, Menu, Moon, Network, Route, SquareTerminal, Sun,
 } from "lucide-react";
 import { api, get, getToken, setToken, type User } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -33,6 +33,7 @@ const NAV = [
     { href: "/benchmarks", label: "Benchmarks", icon: BookOpenText },
   ] },
   { group: "Personal", items: [
+    { href: "/tasks", label: "Task Board", icon: ListTodo },
     { href: "/progress", label: "My Progress", icon: CircleHelp },
     { href: "/portfolio", label: "Research Portfolio", icon: ChartNoAxesCombined },
   ] },

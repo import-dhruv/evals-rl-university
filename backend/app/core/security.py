@@ -54,20 +54,31 @@ def revoke_session(db: Session, token: str) -> None:
         db.commit()
 
 
-def current_user(
-    credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
-    db: Session = Depends(get_db),
-) -> User:
+def _resolve_user(credentials, db) -> User | None:
     if credentials is None or not credentials.credentials:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required")
+        return None
     row = (
         db.query(SessionModel)
         .filter(SessionModel.token_hash == _hash_token(credentials.credentials), SessionModel.revoked.is_(False))
         .first()
     )
     if row is None or row.expires_at.replace(tzinfo=row.expires_at.tzinfo or timezone.utc) < datetime.now(timezone.utc):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired token")
-    user = db.get(User, row.user_id)
+        return None
+    return db.get(User, row.user_id)
+
+
+def current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+    db: Session = Depends(get_db),
+) -> User:
+    user = _resolve_user(credentials, db)
     if user is None:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User not found")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required or token expired")
     return user
+
+
+def optional_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+    db: Session = Depends(get_db),
+) -> User | None:
+    return _resolve_user(credentials, db)

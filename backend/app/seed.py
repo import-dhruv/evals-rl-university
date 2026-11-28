@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from .db import SessionLocal, init_db
 from .labs.datasets import checksum, DATASETS
-from .models import Dataset, Exercise, Lesson, Module, Paper, Project, Track
+from .models import Dataset, Exercise, Lesson, Module, Paper, Project, Task, Track
 
 CONTENT = Path(__file__).resolve().parent / "content"
 LESSONS = CONTENT / "lessons"
@@ -703,6 +703,17 @@ def seed_projects(db: Session) -> None:
     db.commit()
 
 
+def seed_tasks(db: Session) -> None:
+    if db.query(Task).count() > 0:
+        return
+    path = CONTENT / "tasks.json"
+    if not path.exists():
+        return
+    for record in json.loads(path.read_text(encoding="utf-8")):
+        db.add(Task(**record))
+    db.commit()
+
+
 def seed_all() -> None:
     init_db()
     db = SessionLocal()
@@ -713,5 +724,6 @@ def seed_all() -> None:
         seed_datasets(db)
         seed_papers(db)
         seed_projects(db)
+        seed_tasks(db)
     finally:
         db.close()

@@ -133,6 +133,12 @@ class PreferenceRequest(BaseModel):
     seed: int = 0
 
 
+class TaskUpdate(BaseModel):
+    status: str = Field(default="todo", pattern="^(todo|in_progress|done|blocked)$")
+    evidence: str = Field(default="", max_length=20_000)
+    notes: str = Field(default="", max_length=20_000)
+
+
 class RewardHackRequest(BaseModel):
     gap: float = Field(default=0.6, ge=0.0, le=0.95)
     seed: int = 0

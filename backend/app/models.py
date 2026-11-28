@@ -229,6 +229,28 @@ class BenchmarkRun(TimestampMixin, Base):
     per_case: Mapped[list] = mapped_column(JSON, default=list)
 
 
+class Task(TimestampMixin, Base):
+    __tablename__ = "tasks"
+    id: Mapped[str] = mapped_column(String(120), primary_key=True)
+    title: Mapped[str] = mapped_column(String(300))
+    category: Mapped[str] = mapped_column(String(80), index=True)
+    role: Mapped[str] = mapped_column(String(20), index=True)
+    level: Mapped[str] = mapped_column(String(30), index=True)
+    description: Mapped[str] = mapped_column(Text)
+    deliverable: Mapped[str] = mapped_column(Text)
+
+
+class TaskProgress(TimestampMixin, Base):
+    __tablename__ = "task_progress"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    task_id: Mapped[str] = mapped_column(ForeignKey("tasks.id", ondelete="CASCADE"), index=True)
+    status: Mapped[str] = mapped_column(String(20), default="todo")
+    evidence: Mapped[str] = mapped_column(Text, default="")
+    notes: Mapped[str] = mapped_column(Text, default="")
+    __table_args__ = (UniqueConstraint("user_id", "task_id"),)
+
+
 class Dataset(TimestampMixin, Base):
     __tablename__ = "datasets"
     id: Mapped[str] = mapped_column(String(32), primary_key=True, default=uid)

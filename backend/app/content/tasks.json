@@ -1,0 +1,947 @@
+[
+  {
+    "id": "implement-a-deterministic-gridworld-environment",
+    "title": "Implement a deterministic Gridworld environment",
+    "category": "Environment Engineering",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Build reset/step with typed spaces, seeded transitions and absorbing terminal states. Verify transition rows sum to one.",
+    "deliverable": "Passing environment test suite"
+  },
+  {
+    "id": "implement-transition-and-reward-models-from-first-principles",
+    "title": "Implement transition and reward models from first principles",
+    "category": "Environment Engineering",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Derive P(s'|s,a) and R(s,a,s') for a small MDP and compare simulated frequencies against the model.",
+    "deliverable": "Model verification notebook"
+  },
+  {
+    "id": "set-up-seeded-experiment-tracking",
+    "title": "Set up seeded experiment tracking",
+    "category": "Experimentation",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Record config, seed, code commit, dataset hash and model version for every run. Never log aggregates without a manifest.",
+    "deliverable": "Reproducible run manifest"
+  },
+  {
+    "id": "implement-accuracy-precision-recall-and-f1-from-scratch",
+    "title": "Implement accuracy, precision, recall and F1 from scratch",
+    "category": "Evaluation Engineering",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Compute metrics without a library, including zero-division handling and confusion matrix orientation.",
+    "deliverable": "Metric module with unit tests"
+  },
+  {
+    "id": "implement-bootstrap-confidence-intervals",
+    "title": "Implement bootstrap confidence intervals",
+    "category": "Evaluation Engineering",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Resample per-case scores with a recorded seed and report intervals for means and paired differences.",
+    "deliverable": "Bootstrap utility with tests"
+  },
+  {
+    "id": "implement-epsilon-greedy-ucb-and-thompson-sampling",
+    "title": "Implement epsilon-greedy, UCB and Thompson sampling",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Run all three on identical bandit means and seeds; compare regret and optimal-action rate.",
+    "deliverable": "Multi-seed comparison chart"
+  },
+  {
+    "id": "implement-one-step-bellman-expectation-sweep",
+    "title": "Implement one-step Bellman expectation sweep",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Apply the policy expectation operator with uniform policy and verify against a hand-computed value.",
+    "deliverable": "Tested Bellman function"
+  },
+  {
+    "id": "implement-value-iteration-and-policy-iteration",
+    "title": "Implement value iteration and policy iteration",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Solve the same gridworld with both methods and compare iteration counts and final policies.",
+    "deliverable": "Convergence report"
+  },
+  {
+    "id": "implement-q-learning-and-sarsa-control",
+    "title": "Implement Q-learning and SARSA control",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Train both on identical seeds and explain the on-policy versus off-policy difference from the curves.",
+    "deliverable": "Learning curve artifact"
+  },
+  {
+    "id": "implement-expected-sarsa",
+    "title": "Implement expected SARSA",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Replace the sampled next action with the policy expectation and compare variance against SARSA.",
+    "deliverable": "Variance comparison"
+  },
+  {
+    "id": "implement-n-step-returns-and-eligibility-traces",
+    "title": "Implement n-step returns and eligibility traces",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Interpolate between TD(0) and Monte Carlo; verify lambda extremes reduce to known methods.",
+    "deliverable": "TD(lambda) implementation"
+  },
+  {
+    "id": "implement-first-visit-and-every-visit-monte-carlo-prediction",
+    "title": "Implement first-visit and every-visit Monte Carlo prediction",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Estimate values from complete episodes and compare bias and variance to TD.",
+    "deliverable": "MC vs TD report"
+  },
+  {
+    "id": "implement-a-replay-buffer-with-content-hashing",
+    "title": "Implement a replay buffer with content hashing",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Store transitions with deterministic keys, support uniform and prioritized sampling, and verify replay determinism.",
+    "deliverable": "Replay buffer module"
+  },
+  {
+    "id": "implement-a-target-network-with-soft-updates",
+    "title": "Implement a target network with soft updates",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Add tau-based target updates to DQN and measure Q-value magnitude before and after.",
+    "deliverable": "Stabilised DQN run"
+  },
+  {
+    "id": "implement-double-dqn-and-quantify-overestimation-bias",
+    "title": "Implement Double DQN and quantify overestimation bias",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Decouple selection and evaluation; plot average Q against episode return.",
+    "deliverable": "Bias analysis"
+  },
+  {
+    "id": "implement-dueling-dqn-architecture",
+    "title": "Implement Dueling DQN architecture",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Split V and A streams with mean subtraction; inspect learned value maps.",
+    "deliverable": "Architecture module"
+  },
+  {
+    "id": "implement-prioritized-experience-replay-with-importance-weights",
+    "title": "Implement prioritized experience replay with importance weights",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Use a sum-tree, anneal beta and verify that removing weights biases the loss.",
+    "deliverable": "PER implementation"
+  },
+  {
+    "id": "implement-a-minimal-neural-network-from-scratch",
+    "title": "Implement a minimal neural network from scratch",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Build a 2-layer network with backpropagation and verify gradients numerically.",
+    "deliverable": "Gradient-check notebook"
+  },
+  {
+    "id": "implement-reinforce-with-a-baseline",
+    "title": "Implement REINFORCE with a baseline",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Use a value baseline, normalise returns and compare variance against vanilla REINFORCE.",
+    "deliverable": "Policy gradient run"
+  },
+  {
+    "id": "implement-an-actor-critic-agent",
+    "title": "Implement an actor-critic agent",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Maintain separate policy and value networks; log advantage statistics and value explained variance.",
+    "deliverable": "Actor-critic agent"
+  },
+  {
+    "id": "implement-generalized-advantage-estimation",
+    "title": "Implement Generalized Advantage Estimation",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Compute GAE backwards with terminal handling and verify lambda=0 and lambda=1 limits.",
+    "deliverable": "GAE module with tests"
+  },
+  {
+    "id": "implement-ppo-from-scratch-with-clipping-and-diagnostics",
+    "title": "Implement PPO from scratch with clipping and diagnostics",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Store old log-probs, clip ratios, log KL, clip fraction and entropy per update.",
+    "deliverable": "PPO agent and diagnostic dashboard"
+  },
+  {
+    "id": "implement-trpo-with-conjugate-gradients",
+    "title": "Implement TRPO with conjugate gradients",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Solve the KL-constrained step with a trust region and line search; compare against PPO.",
+    "deliverable": "TRPO reference implementation"
+  },
+  {
+    "id": "implement-ddpg-for-continuous-control",
+    "title": "Implement DDPG for continuous control",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Add target networks, replay and exploration noise; tune noise scale.",
+    "deliverable": "DDPG run on MuJoCo-style task"
+  },
+  {
+    "id": "implement-td3-with-delayed-updates-and-target-smoothing",
+    "title": "Implement TD3 with delayed updates and target smoothing",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Use twin critics, delayed actor updates and clipped noise; compare Q bias with DDPG.",
+    "deliverable": "TD3 implementation"
+  },
+  {
+    "id": "implement-sac-with-automatic-temperature-tuning",
+    "title": "Implement SAC with automatic temperature tuning",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Maximise entropy-augmented reward and auto-tune alpha to a target entropy.",
+    "deliverable": "SAC implementation"
+  },
+  {
+    "id": "implement-a-distributional-rl-agent-c51",
+    "title": "Implement a distributional RL agent (C51)",
+    "category": "Algorithm Implementation",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Project the return distribution onto a fixed support and verify mean consistency with a value-based agent.",
+    "deliverable": "C51 implementation"
+  },
+  {
+    "id": "implement-a-behaviour-cloning-baseline",
+    "title": "Implement a behaviour cloning baseline",
+    "category": "Post-training Engineering",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Train on expert demonstrations and measure performance versus demonstration count.",
+    "deliverable": "BC baseline report"
+  },
+  {
+    "id": "implement-a-reward-model-with-bradley-terry-loss",
+    "title": "Implement a reward model with Bradley-Terry loss",
+    "category": "Post-training Engineering",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Fit on preference pairs, report held-out accuracy, calibration and length correlation.",
+    "deliverable": "Reward model artifact"
+  },
+  {
+    "id": "implement-dpo-from-scratch",
+    "title": "Implement DPO from scratch",
+    "category": "Post-training Engineering",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Compute the implicit reward margin from policy and reference log-probs; verify the analytic gradient.",
+    "deliverable": "DPO implementation"
+  },
+  {
+    "id": "implement-ipo-kto-orpo-and-simpo-variants",
+    "title": "Implement IPO, KTO, ORPO and SimPO variants",
+    "category": "Post-training Engineering",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Compare objectives on one frozen preference dataset with matched compute.",
+    "deliverable": "Variant comparison table"
+  },
+  {
+    "id": "implement-a-grpo-training-loop",
+    "title": "Implement a GRPO training loop",
+    "category": "Post-training Engineering",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Sample groups, compute normalised advantages, clip ratios and monitor group reward variance.",
+    "deliverable": "GRPO trainer"
+  },
+  {
+    "id": "implement-a-verifier-for-math-and-code-rewards",
+    "title": "Implement a verifier for math and code rewards",
+    "category": "Post-training Engineering",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Build symbolic/checker-based rewards and unit-test them with wrong answers.",
+    "deliverable": "Verifier test suite"
+  },
+  {
+    "id": "build-an-evaluation-harness-for-tool-use-accuracy",
+    "title": "Build an evaluation harness for tool-use accuracy",
+    "category": "Agent Evaluation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Log tool calls, validate arguments, and score selection accuracy separately from task success.",
+    "deliverable": "Agent harness"
+  },
+  {
+    "id": "build-a-trajectory-replay-and-failure-clustering-tool",
+    "title": "Build a trajectory replay and failure-clustering tool",
+    "category": "Agent Evaluation",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Store seeded trajectories, cluster first divergences and report failure-mode distribution.",
+    "deliverable": "Failure clustering report"
+  },
+  {
+    "id": "run-an-agent-for-1000-executions-and-report-reliability",
+    "title": "Run an agent for 1000 executions and report reliability",
+    "category": "Agent Evaluation",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Compute success rate with Wilson intervals and cost-weighted success.",
+    "deliverable": "Reliability report"
+  },
+  {
+    "id": "implement-a-benchmark-scoring-pipeline-with-per-case-records",
+    "title": "Implement a benchmark scoring pipeline with per-case records",
+    "category": "Evaluation Engineering",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Version the scorer, normalise responses and emit per-case scores with checksums.",
+    "deliverable": "Scorer module"
+  },
+  {
+    "id": "implement-n-gram-contamination-detection",
+    "title": "Implement n-gram contamination detection",
+    "category": "Evaluation Engineering",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Flag high-overlap items, review manually and publish an audit.",
+    "deliverable": "Contamination report"
+  },
+  {
+    "id": "build-a-regression-gate-with-paired-statistical-tests",
+    "title": "Build a regression gate with paired statistical tests",
+    "category": "Evaluation Engineering",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Block merges on significant cohort degradation with multiple-comparison correction.",
+    "deliverable": "CI gate configuration"
+  },
+  {
+    "id": "implement-a-distributed-evaluation-queue",
+    "title": "Implement a distributed evaluation queue",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Use idempotent per-case tasks, worker pool and partial result persistence.",
+    "deliverable": "Worker service"
+  },
+  {
+    "id": "implement-cache-keys-that-include-prompt-and-model-versions",
+    "title": "Implement cache keys that include prompt and model versions",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Hash every output-affecting input; verify invalidation on prompt change.",
+    "deliverable": "Cache module with invalidation tests"
+  },
+  {
+    "id": "add-structured-logging-and-replay-endpoints-to-the-eval-system",
+    "title": "Add structured logging and replay endpoints to the eval system",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Log run_id, case_id and versions; implement single-case replay.",
+    "deliverable": "Observability dashboard"
+  },
+  {
+    "id": "add-docker-compose-for-api-worker-database-and-queue",
+    "title": "Add Docker Compose for API, worker, database and queue",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Separate web, execution and training processes with pinned images.",
+    "deliverable": "Working Compose stack"
+  },
+  {
+    "id": "add-sandbox-resource-limits-and-escape-tests-for-learner-code",
+    "title": "Add sandbox resource limits and escape tests for learner code",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Validate AST, restrict builtins, set rlimits and test containment.",
+    "deliverable": "Security test report"
+  },
+  {
+    "id": "run-a-multi-seed-comparison-of-three-rl-algorithms",
+    "title": "Run a multi-seed comparison of three RL algorithms",
+    "category": "Experimentation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Use identical environments and seeds; report mean curves with confidence bands.",
+    "deliverable": "Comparison figure"
+  },
+  {
+    "id": "run-a-hyperparameter-sweep-with-logged-configurations",
+    "title": "Run a hyperparameter sweep with logged configurations",
+    "category": "Experimentation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Sweep learning rate and discount factor; report sensitivity.",
+    "deliverable": "Sweep artifact"
+  },
+  {
+    "id": "run-an-ablation-study-on-a-trained-agent",
+    "title": "Run an ablation study on a trained agent",
+    "category": "Experimentation",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Remove one component at a time and quantify its contribution.",
+    "deliverable": "Ablation table"
+  },
+  {
+    "id": "profile-training-throughput-and-memory-usage",
+    "title": "Profile training throughput and memory usage",
+    "category": "Experimentation",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Measure steps per second, peak memory and GPU utilisation.",
+    "deliverable": "Profile report"
+  },
+  {
+    "id": "write-a-reproducibility-checklist-for-every-experiment",
+    "title": "Write a reproducibility checklist for every experiment",
+    "category": "Experimentation",
+    "role": "engineer",
+    "level": "beginner",
+    "description": "Record seed, versions, checksums and exact commands.",
+    "deliverable": "Checklist template"
+  },
+  {
+    "id": "debug-a-divergent-q-learning-run-by-inspecting-reward-scale-and-alpha",
+    "title": "Debug a divergent Q-learning run by inspecting reward scale and alpha",
+    "category": "Debugging",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Reduce alpha, normalise rewards and verify convergence.",
+    "deliverable": "Debugging note"
+  },
+  {
+    "id": "debug-a-ppo-collapse-by-inspecting-kl-and-clip-fraction",
+    "title": "Debug a PPO collapse by inspecting KL and clip fraction",
+    "category": "Debugging",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Identify the update that broke the policy and fix the step size or epochs.",
+    "deliverable": "Incident analysis"
+  },
+  {
+    "id": "debug-a-reward-model-exploit-found-by-an-agent",
+    "title": "Debug a reward-model exploit found by an agent",
+    "category": "Debugging",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Trace the exploit to an overoptimised proxy and add adversarial data.",
+    "deliverable": "Exploit analysis"
+  },
+  {
+    "id": "verify-all-results-are-reproducible-from-stored-manifests",
+    "title": "Verify all results are reproducible from stored manifests",
+    "category": "Debugging",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Re-run five past experiments and compare metrics byte-for-byte.",
+    "deliverable": "Reproducibility verification"
+  },
+  {
+    "id": "implement-a-model-registry-with-immutable-weight-hashes",
+    "title": "Implement a model registry with immutable weight hashes",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Pin model and tokenizer revisions; prevent 'latest' aliases in reports.",
+    "deliverable": "Registry service"
+  },
+  {
+    "id": "implement-prompt-and-dataset-versioning-with-checksums",
+    "title": "Implement prompt and dataset versioning with checksums",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "intermediate",
+    "description": "Hash artifacts and make every score reference exact versions.",
+    "deliverable": "Versioning module"
+  },
+  {
+    "id": "add-ci-cd-jobs-that-run-fast-and-nightly-eval-suites",
+    "title": "Add CI/CD jobs that run fast and nightly eval suites",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Gate on paired tests and post structured reports.",
+    "deliverable": "CI pipeline"
+  },
+  {
+    "id": "implement-online-quality-monitoring-with-drift-metrics",
+    "title": "Implement online quality monitoring with drift metrics",
+    "category": "Infrastructure",
+    "role": "engineer",
+    "level": "advanced",
+    "description": "Track PSI, proxy quality and judge disagreement on sampled traffic.",
+    "deliverable": "Monitoring dashboard"
+  },
+  {
+    "id": "read-and-summarise-a-foundational-rl-paper",
+    "title": "Read and summarise a foundational RL paper",
+    "category": "Research Practice",
+    "role": "researcher",
+    "level": "beginner",
+    "description": "Extract the problem, equations, algorithm and experimental setup in structured notes.",
+    "deliverable": "Paper note"
+  },
+  {
+    "id": "verify-every-citation-and-url-in-a-literature-review",
+    "title": "Verify every citation and URL in a literature review",
+    "category": "Research Practice",
+    "role": "researcher",
+    "level": "beginner",
+    "description": "Cross-check titles, authors and dates against arXiv or publisher pages.",
+    "deliverable": "Verified bibliography"
+  },
+  {
+    "id": "reproduce-a-tabular-rl-algorithm-from-a-paper",
+    "title": "Reproduce a tabular RL algorithm from a paper",
+    "category": "Reproducibility",
+    "role": "researcher",
+    "level": "beginner",
+    "description": "Reimplement the algorithm exactly and compare learning curves.",
+    "deliverable": "Reproduction notebook"
+  },
+  {
+    "id": "reproduce-ppo-and-document-deviations",
+    "title": "Reproduce PPO and document deviations",
+    "category": "Reproducibility",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Match hyperparameters and report every deviation with quantitative impact.",
+    "deliverable": "Reproduction report"
+  },
+  {
+    "id": "reproduce-dpo-and-compare-against-the-reported-result",
+    "title": "Reproduce DPO and compare against the reported result",
+    "category": "Reproducibility",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Use identical preference data and evaluation judge.",
+    "deliverable": "Reproduction report"
+  },
+  {
+    "id": "reproduce-grpo-on-a-small-reasoning-dataset",
+    "title": "Reproduce GRPO on a small reasoning dataset",
+    "category": "Reproducibility",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Report group reward variance, KL and pass@k curves.",
+    "deliverable": "Reproduction report"
+  },
+  {
+    "id": "extract-and-re-derive-every-equation-in-a-chosen-paper",
+    "title": "Extract and re-derive every equation in a chosen paper",
+    "category": "Research Practice",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Check derivations step by step and flag errors or missing assumptions.",
+    "deliverable": "Derivation notes"
+  },
+  {
+    "id": "design-a-pre-registered-experiment-with-hypothesis-and-power-analysis",
+    "title": "Design a pre-registered experiment with hypothesis and power analysis",
+    "category": "Experimental Design",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "State the primary metric, effect size and sample size before running.",
+    "deliverable": "Pre-registration document"
+  },
+  {
+    "id": "run-a-paired-statistical-comparison-of-two-methods",
+    "title": "Run a paired statistical comparison of two methods",
+    "category": "Experimental Design",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Use McNemar and bootstrap intervals on identical cases.",
+    "deliverable": "Statistical analysis"
+  },
+  {
+    "id": "correct-for-multiple-comparisons-across-a-leaderboard",
+    "title": "Correct for multiple comparisons across a leaderboard",
+    "category": "Experimental Design",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Apply Bonferroni or Benjamini-Hochberg and group statistical ties.",
+    "deliverable": "Corrected leaderboard"
+  },
+  {
+    "id": "design-an-ablation-study-with-controlled-variables",
+    "title": "Design an ablation study with controlled variables",
+    "category": "Experimental Design",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Change one component at a time with matched seeds and compute.",
+    "deliverable": "Ablation plan"
+  },
+  {
+    "id": "audit-a-benchmark-for-construct-and-content-validity",
+    "title": "Audit a benchmark for construct and content validity",
+    "category": "Evaluation Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Write the construct definition and check coverage and split-half reliability.",
+    "deliverable": "Validity audit"
+  },
+  {
+    "id": "develop-a-new-evaluation-metric-for-agent-trajectories",
+    "title": "Develop a new evaluation metric for agent trajectories",
+    "category": "Novel Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Propose a process metric and validate it against human judgments.",
+    "deliverable": "Metric paper draft"
+  },
+  {
+    "id": "develop-a-novel-exploration-strategy",
+    "title": "Develop a novel exploration strategy",
+    "category": "Novel Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Design an intrinsic reward, prove or analyse its bias, and test on hard-exploration tasks.",
+    "deliverable": "Method prototype"
+  },
+  {
+    "id": "develop-a-novel-reward-shaping-scheme-with-policy-invariance",
+    "title": "Develop a novel reward-shaping scheme with policy invariance",
+    "category": "Novel Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Use potential-based shaping and verify the optimal policy is unchanged.",
+    "deliverable": "Method prototype"
+  },
+  {
+    "id": "design-a-new-benchmark-for-long-horizon-agents",
+    "title": "Design a new benchmark for long-horizon agents",
+    "category": "Novel Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Define the construct, validate tasks, run baselines and publish a dataset card.",
+    "deliverable": "Benchmark release"
+  },
+  {
+    "id": "investigate-reward-hacking-in-a-small-language-model",
+    "title": "Investigate reward hacking in a small language model",
+    "category": "Alignment Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Measure proxy-gold gap across KL budgets and identify early warning signals.",
+    "deliverable": "Empirical study"
+  },
+  {
+    "id": "compare-judge-models-for-evaluation-reliability",
+    "title": "Compare judge models for evaluation reliability",
+    "category": "Alignment Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Measure kappa, ECE, position and verbosity bias across judges.",
+    "deliverable": "Comparative study"
+  },
+  {
+    "id": "study-reward-model-generalisation-out-of-distribution",
+    "title": "Study reward-model generalisation out of distribution",
+    "category": "Alignment Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Train on one policy and evaluate rewards on another; quantify the gap.",
+    "deliverable": "Study report"
+  },
+  {
+    "id": "investigate-outcome-versus-process-supervision-for-reasoning",
+    "title": "Investigate outcome versus process supervision for reasoning",
+    "category": "Reasoning Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Compare sample efficiency and pass@k under matched compute.",
+    "deliverable": "Study report"
+  },
+  {
+    "id": "study-test-time-compute-scaling-with-verifiers",
+    "title": "Study test-time compute scaling with verifiers",
+    "category": "Reasoning Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Plot accuracy against inference tokens for sampling and search.",
+    "deliverable": "Scaling study"
+  },
+  {
+    "id": "design-a-verifier-that-resists-adversarial-wrong-answers",
+    "title": "Design a verifier that resists adversarial wrong answers",
+    "category": "Reasoning Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Red-team the verifier and measure false accept rate.",
+    "deliverable": "Verifier evaluation"
+  },
+  {
+    "id": "investigate-reward-model-saturation-and-overoptimisation",
+    "title": "Investigate reward model saturation and overoptimisation",
+    "category": "Alignment Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Fit an overoptimisation curve and locate the gold-reward peak.",
+    "deliverable": "Analysis report"
+  },
+  {
+    "id": "study-inter-annotator-agreement-for-preference-data",
+    "title": "Study inter-annotator agreement for preference data",
+    "category": "Alignment Research",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Compute kappa and alpha, revise guidelines and re-measure.",
+    "deliverable": "Annotation study"
+  },
+  {
+    "id": "develop-an-original-preference-optimisation-objective",
+    "title": "Develop an original preference optimisation objective",
+    "category": "Novel Research",
+    "role": "researcher",
+    "level": "research-grade",
+    "description": "Derive the objective, prove its properties and compare against DPO.",
+    "deliverable": "Method paper draft"
+  },
+  {
+    "id": "develop-an-original-rl-algorithm-and-analyse-convergence",
+    "title": "Develop an original RL algorithm and analyse convergence",
+    "category": "Novel Research",
+    "role": "researcher",
+    "level": "research-grade",
+    "description": "Provide a theoretical result and empirical validation on standard environments.",
+    "deliverable": "Research paper"
+  },
+  {
+    "id": "write-a-reproducible-experiment-report-with-all-artifacts",
+    "title": "Write a reproducible experiment report with all artifacts",
+    "category": "Publication",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Include manifest, checksums, seeds, code and rendered figures.",
+    "deliverable": "Report"
+  },
+  {
+    "id": "release-code-checkpoints-and-dataset-with-licenses",
+    "title": "Release code, checkpoints and dataset with licenses",
+    "category": "Publication",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Publish immutable artifacts and a README with exact reproduction commands.",
+    "deliverable": "Public repository"
+  },
+  {
+    "id": "submit-a-paper-to-a-workshop-or-conference",
+    "title": "Submit a paper to a workshop or conference",
+    "category": "Publication",
+    "role": "researcher",
+    "level": "research-grade",
+    "description": "Write related work, experiments and limitations; respond to reviews.",
+    "deliverable": "Submitted manuscript"
+  },
+  {
+    "id": "peer-review-a-paper-in-the-field",
+    "title": "Peer-review a paper in the field",
+    "category": "Publication",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Provide a structured review with reproducibility checks.",
+    "deliverable": "Review report"
+  },
+  {
+    "id": "replicate-another-researcher-s-published-result-independently",
+    "title": "Replicate another researcher's published result independently",
+    "category": "Reproducibility",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Run from their artifacts without contacting the authors and document deviations.",
+    "deliverable": "Replication note"
+  },
+  {
+    "id": "maintain-a-research-logbook-of-all-experiments-and-failures",
+    "title": "Maintain a research logbook of all experiments and failures",
+    "category": "Research Practice",
+    "role": "researcher",
+    "level": "beginner",
+    "description": "Record every hypothesis, run and negative result with timestamps.",
+    "deliverable": "Logbook"
+  },
+  {
+    "id": "run-a-literature-sweep-on-a-new-subfield-each-month",
+    "title": "Run a literature sweep on a new subfield each month",
+    "category": "Research Practice",
+    "role": "researcher",
+    "level": "beginner",
+    "description": "Summarise ten papers and maintain a verified bibliography.",
+    "deliverable": "Literature notes"
+  },
+  {
+    "id": "identify-an-open-problem-from-limitations-sections",
+    "title": "Identify an open problem from limitations sections",
+    "category": "Research Practice",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Select a problem with feasible compute and a measurable baseline.",
+    "deliverable": "Problem statement"
+  },
+  {
+    "id": "write-a-failure-mode-taxonomy-for-rl-agents",
+    "title": "Write a failure-mode taxonomy for RL agents",
+    "category": "Evaluation Research",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Cluster observed failures into a shared vocabulary with examples.",
+    "deliverable": "Taxonomy document"
+  },
+  {
+    "id": "design-a-human-study-for-agent-evaluation",
+    "title": "Design a human study for agent evaluation",
+    "category": "Evaluation Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Pre-register protocol, sample size and analysis plan.",
+    "deliverable": "Study protocol"
+  },
+  {
+    "id": "measure-statistical-power-of-a-planned-research-study",
+    "title": "Measure statistical power of a planned research study",
+    "category": "Experimental Design",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Compute required sample size from pilot variance and target effect.",
+    "deliverable": "Power analysis"
+  },
+  {
+    "id": "build-a-reproduction-package-for-a-chosen-paper",
+    "title": "Build a reproduction package for a chosen paper",
+    "category": "Reproducibility",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Include code, data, configs, seeds and a deviation log.",
+    "deliverable": "Reproduction package"
+  },
+  {
+    "id": "run-a-scaling-experiment-over-model-size-or-compute",
+    "title": "Run a scaling experiment over model size or compute",
+    "category": "Novel Research",
+    "role": "researcher",
+    "level": "research-grade",
+    "description": "Report compute-matched results with confidence intervals.",
+    "deliverable": "Scaling report"
+  },
+  {
+    "id": "study-safety-properties-of-a-trained-rl-agent",
+    "title": "Study safety properties of a trained RL agent",
+    "category": "Alignment Research",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Evaluate constraint violations, worst-case states and distribution shift.",
+    "deliverable": "Safety evaluation"
+  },
+  {
+    "id": "develop-a-mechanistic-evaluation-of-reward-circuits",
+    "title": "Develop a mechanistic evaluation of reward circuits",
+    "category": "Alignment Research",
+    "role": "researcher",
+    "level": "research-grade",
+    "description": "Probe internal representations linked to reward hacking behaviour.",
+    "deliverable": "Analysis report"
+  },
+  {
+    "id": "write-a-dataset-card-with-provenance-and-licensing",
+    "title": "Write a dataset card with provenance and licensing",
+    "category": "Publication",
+    "role": "researcher",
+    "level": "beginner",
+    "description": "Document sources, transformations, checksums and intended use.",
+    "deliverable": "Dataset card"
+  },
+  {
+    "id": "create-a-leaderboard-with-uncertainty-and-versioning",
+    "title": "Create a leaderboard with uncertainty and versioning",
+    "category": "Evaluation Research",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Show confidence intervals, statistical ties and evaluation dates.",
+    "deliverable": "Leaderboard"
+  },
+  {
+    "id": "audit-an-evaluation-suite-for-leakage-across-splits",
+    "title": "Audit an evaluation suite for leakage across splits",
+    "category": "Evaluation Research",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Check near-duplicates and canary tokens before publishing.",
+    "deliverable": "Leakage audit"
+  },
+  {
+    "id": "publish-a-negative-result-with-full-reproducibility-artifacts",
+    "title": "Publish a negative result with full reproducibility artifacts",
+    "category": "Publication",
+    "role": "researcher",
+    "level": "advanced",
+    "description": "Document the hypothesis, method and why the result failed.",
+    "deliverable": "Negative result report"
+  },
+  {
+    "id": "design-a-research-roadmap-for-the-next-quarter",
+    "title": "Design a research roadmap for the next quarter",
+    "category": "Research Practice",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Prioritise problems by impact, feasibility and compute cost.",
+    "deliverable": "Roadmap document"
+  },
+  {
+    "id": "mentor-a-junior-engineer-through-an-rl-implementation",
+    "title": "Mentor a junior engineer through an RL implementation",
+    "category": "Research Practice",
+    "role": "researcher",
+    "level": "intermediate",
+    "description": "Review their code, experiments and written explanations.",
+    "deliverable": "Mentorship notes"
+  },
+  {
+    "id": "present-research-findings-at-a-reading-group-or-seminar",
+    "title": "Present research findings at a reading group or seminar",
+    "category": "Publication",
+    "role": "researcher",
+    "level": "beginner",
+    "description": "Prepare a clear talk with reproducible figures.",
+    "deliverable": "Slides"
+  }
+]
