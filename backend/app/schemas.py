@@ -133,12 +133,30 @@ class PreferenceRequest(BaseModel):
     seed: int = 0
 
 
+class NoteRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=240)
+    content: str = Field(default="", max_length=50_000)
+    unit_id: str | None = None
+    paper_id: str | None = None
+    tags: list[str] = Field(default_factory=list)
+
+
+class IdeaRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=240)
+    problem: str = ""
+    gap: str = ""
+    hypothesis: str = ""
+    experiments: str = ""
+    contribution: str = ""
+    status: str = "idea"
+
+
 class AssessmentSubmission(BaseModel):
     answers: list[str] = Field(min_length=1, max_length=20)
 
 
 class TaskUpdate(BaseModel):
-    status: str = Field(default="todo", pattern="^(todo|in_progress|done|blocked)$")
+    status: str = Field(default="todo", pattern="^(todo|ready|learning|theory_completed|implementation_completed|assessment_passed|research_applied|mastered|in_progress|done|blocked)$")
     evidence: str = Field(default="", max_length=20_000)
     notes: str = Field(default="", max_length=20_000)
 

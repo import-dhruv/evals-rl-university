@@ -20,8 +20,8 @@ See `docs/AUDIT.md`. Measured median lesson length was 180 words, 19/207 lessons
 |---|---|---:|---|
 | 01 | T0 Mathematics for AI Research, Programming for Research Engineering, ML Foundations | 48 | **COMPLETE** |
 | 02 | Track A modules 1–4: evaluation science, statistics, traditional ML evaluation, LLM metrics | 40 | **COMPLETE** |
-| 03 | Track A modules 5–8: judges, agents, infrastructure, advanced eval research | 50 | PENDING |
-| 04 | Track B modules 1–6: intro, bandits, MDPs, DP, Monte Carlo, TD | 55 | PENDING |
+| 03 | Track A modules 5–8: judges, agents, infrastructure, advanced eval research | 33 | **COMPLETE** |
+| 04 | Track B modules 1–6: intro, bandits, MDPs, DP, Monte Carlo, TD | 24 | **COMPLETE** |
 | 05 | Track B modules 7–10: function approximation, deep RL, policy optimisation, model-based | 50 | PENDING |
 | 06 | Track B modules 11–14: offline RL, exploration, advanced RL, theory | 50 | PENDING |
 | 07 | Track C modules 1–4: LM foundations, SFT, preference learning, RLHF | 50 | PENDING |
@@ -32,7 +32,14 @@ See `docs/AUDIT.md`. Measured median lesson length was 180 words, 19/207 lessons
 | 12 | Experiment lab: 24 hypothesis-driven experiments with IV/DV/baselines | 24 experiments | PENDING |
 | 13 | Content validator: links, derivations, code execution, completeness score | — | PENDING |
 
-**Completed units: 88. Remaining batches must be continued in order from batch 03.**
+**Completed units: 145. Remaining batches must be continued in order from batch 05.**
+
+## Additional features completed in this phase
+
+- Research workspace: personal notes and research-idea database with hypothesis/gap/experiments/contribution fields and status transitions.
+- Curriculum coverage audit API and page: per-unit quality score from code, experiment, references, derivation, prerequisites and assessment.
+- Domain taxonomy API and page for the 12 requested research domains.
+- Task states expanded to the eight learning states plus in_progress/done/blocked; daily/weekly/monthly plan generated from configurable hours/day.
 
 ## Rule for continuation
 

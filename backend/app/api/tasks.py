@@ -76,6 +76,25 @@ def task_categories(db: Session = Depends(get_db)):
     return [row[0] for row in rows]
 
 
+@router.get("/plan")
+def task_plan(hours_per_day: float = 2.0, db: Session = Depends(get_db), user: User = Depends(current_user)):
+    hours_per_day = min(max(hours_per_day, 0.5), 8.0)
+    rows = db.query(Task).order_by(Task.level, Task.category, Task.title).all()
+    progress = {r.task_id: r.status for r in db.query(TaskProgress).filter(TaskProgress.user_id == user.id).all()}
+    order = {"beginner": 0, "intermediate": 1, "advanced": 2, "research-grade": 3}
+    pending = sorted(rows, key=lambda t: (order.get(t.level, 9), t.category, t.title))
+    pending = [t for t in pending if progress.get(t.id, "todo") in {"todo", "ready"}]
+    per_day = max(1, int(hours_per_day * 2))
+    return {
+        "hours_per_day": hours_per_day,
+        "assumption": "Each task is estimated at roughly 30 minutes; adjust hours_per_day to change load.",
+        "daily": [task_dto(t, None) for t in pending[:per_day]],
+        "weekly": [task_dto(t, None) for t in pending[:per_day * 5]],
+        "monthly": [task_dto(t, None) for t in pending[:per_day * 20]],
+        "remaining": len(pending),
+    }
+
+
 @router.put("/{task_id}")
 def update_task(task_id: str, req: TaskUpdate, db: Session = Depends(get_db), user: User = Depends(current_user)):
     task = db.get(Task, task_id)

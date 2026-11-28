@@ -30,6 +30,7 @@ export default function TasksPage() {
   const [summary, setSummary] = useState<any>(null);
   const [total, setTotal] = useState(0);
   const [allCategories, setAllCategories] = useState<string[]>([]);
+  const [plan, setPlan] = useState<any>(null);
   const offsetRef = useRef(0);
   const [error, setError] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -53,6 +54,7 @@ export default function TasksPage() {
 
   useEffect(() => { load(true); }, [load]);
   useEffect(() => { get<string[]>("/api/tasks/categories").then(setAllCategories).catch(() => {}); }, []);
+  useEffect(() => { if (getToken()) get("/api/tasks/plan?hours_per_day=2").then(setPlan).catch(() => {}); }, [summary]);
 
   const categories = allCategories;
   const grouped = useMemo(() => {
@@ -133,6 +135,15 @@ export default function TasksPage() {
         <StatCard label="Tracked" value={summary?.tracked ?? 0} />
       </div>
 
+      {plan && (
+        <Card className="mb-5 p-4">
+          <div className="label mb-2">Today's suggested sequence · {plan.hours_per_day} h/day · {plan.remaining.toLocaleString()} remaining</div>
+          <div className="space-y-1">
+            {plan.daily.map((t: Task) => <div key={t.id} className="truncate text-xs text-muted-foreground">• {t.title}</div>)}
+          </div>
+        </Card>
+      )}
+
       <div className="mb-5 flex flex-wrap gap-3">
         <div className="relative min-w-52 flex-1">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -180,7 +191,7 @@ export default function TasksPage() {
             <div className="space-y-2">
               <Label>Status</Label>
               <select className="input" value={draft.status} onChange={(e) => setDraft({ ...draft, status: e.target.value })}>
-                {["todo", "in_progress", "done", "blocked"].map((s) => <option key={s}>{s}</option>)}
+                {["todo", "ready", "learning", "theory_completed", "implementation_completed", "assessment_passed", "research_applied", "mastered", "in_progress", "done", "blocked"].map((s) => <option key={s}>{s}</option>)}
               </select>
             </div>
             <div className="space-y-2">

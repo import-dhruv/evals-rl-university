@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   BookOpenText, Boxes, ChartNoAxesCombined, ChevronRight, CircleHelp, FlaskConical,
-  FolderGit2, Gauge, GitFork, GraduationCap, LibraryBig, ListTodo, LogOut, Menu, Moon, Network, Route, Sparkles, SquareTerminal, Sun,
+  FolderGit2, Gauge, GitFork, GraduationCap, LibraryBig, ListTodo, LogOut, Menu, Moon, Network, NotebookPen, Route, ShieldCheck, Sparkles, SquareTerminal, Sun,
 } from "lucide-react";
 import { api, get, getToken, setToken, type User } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,10 @@ const NAV = [
   ] },
   { group: "Disciplines", items: [
     { href: "/university", label: "Research University", icon: GraduationCap },
+    { href: "/domains", label: "Research Domains", icon: GraduationCap },
     { href: "/knowledge-graph", label: "Knowledge Graph", icon: GitFork },
+    { href: "/coverage", label: "Coverage Audit", icon: ShieldCheck },
+    { href: "/workspace", label: "Research Workspace", icon: NotebookPen },
     { href: "/first-principles", label: "First Principles", icon: Sparkles },
     { href: "/evals", label: "Evals Engineering", icon: FlaskConical },
     { href: "/rl", label: "Reinforcement Learning", icon: Network },

@@ -229,6 +229,30 @@ class BenchmarkRun(TimestampMixin, Base):
     per_case: Mapped[list] = mapped_column(JSON, default=list)
 
 
+class ResearchNote(TimestampMixin, Base):
+    __tablename__ = "research_notes"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(240))
+    content: Mapped[str] = mapped_column(Text)
+    unit_id: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    paper_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    tags: Mapped[list] = mapped_column(JSON, default=list)
+
+
+class ResearchIdea(TimestampMixin, Base):
+    __tablename__ = "research_ideas"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(String(240))
+    problem: Mapped[str] = mapped_column(Text, default="")
+    gap: Mapped[str] = mapped_column(Text, default="")
+    hypothesis: Mapped[str] = mapped_column(Text, default="")
+    experiments: Mapped[str] = mapped_column(Text, default="")
+    contribution: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(30), default="idea")
+
+
 class UniversityUnit(TimestampMixin, Base):
     __tablename__ = "university_units"
     id: Mapped[str] = mapped_column(String(160), primary_key=True)
