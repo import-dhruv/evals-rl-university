@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from .db import SessionLocal, init_db
 from .labs.datasets import checksum, DATASETS
-from .models import Dataset, Exercise, Lesson, Module, Paper, Project, Task, Track
+from .models import Dataset, Exercise, Lesson, Module, Paper, Project, Task, Track, UniversityEdge, UniversityUnit
 
 CONTENT = Path(__file__).resolve().parent / "content"
 LESSONS = CONTENT / "lessons"
@@ -703,6 +703,25 @@ def seed_projects(db: Session) -> None:
     db.commit()
 
 
+def seed_university_units(db: Session) -> None:
+    path = CONTENT / "university_units.json"
+    if not path.exists():
+        return
+    records = json.loads(path.read_text(encoding="utf-8"))
+    existing = {r[0] for r in db.query(UniversityUnit.id).all()}
+    existing_edges = {(r[0], r[1], r[2]) for r in db.query(UniversityEdge.source_id, UniversityEdge.target_id, UniversityEdge.kind).all()}
+    for record in records:
+        if record["id"] in existing:
+            continue
+        db.add(UniversityUnit(**record))
+        for prereq in record.get("prerequisites", []):
+            edge = (prereq, record["id"], "prerequisite")
+            if edge not in existing_edges:
+                db.add(UniversityEdge(source_id=prereq, target_id=record["id"], kind="prerequisite"))
+                existing_edges.add(edge)
+    db.commit()
+
+
 def seed_first_principles(db: Session) -> None:
     path = CONTENT / "first_principles.json"
     if not path.exists():
@@ -761,6 +780,7 @@ def seed_all() -> None:
     db = SessionLocal()
     try:
         seed_curriculum(db)
+        seed_university_units(db)
         seed_first_principles(db)
         seed_deep_curriculum(db)
         seed_deep_dives(db)

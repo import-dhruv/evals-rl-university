@@ -229,6 +229,43 @@ class BenchmarkRun(TimestampMixin, Base):
     per_case: Mapped[list] = mapped_column(JSON, default=list)
 
 
+class UniversityUnit(TimestampMixin, Base):
+    __tablename__ = "university_units"
+    id: Mapped[str] = mapped_column(String(160), primary_key=True)
+    title: Mapped[str] = mapped_column(String(300))
+    track: Mapped[str] = mapped_column(String(80), index=True)
+    module: Mapped[str] = mapped_column(String(120), index=True)
+    order_index: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(20), default="active")
+    content_markdown: Mapped[str] = mapped_column(Text)
+    structured: Mapped[dict] = mapped_column(JSON, default=dict)
+    prerequisites: Mapped[list] = mapped_column(JSON, default=list)
+    objectives: Mapped[list] = mapped_column(JSON, default=list)
+    assessment: Mapped[list] = mapped_column(JSON, default=list)
+    paper_ids: Mapped[list] = mapped_column(JSON, default=list)
+    experiment_key: Mapped[str] = mapped_column(String(80), default="")
+    version: Mapped[str] = mapped_column(String(20), default="v1")
+
+
+class UniversityEdge(TimestampMixin, Base):
+    __tablename__ = "university_edges"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=uid)
+    source_id: Mapped[str] = mapped_column(String(160), index=True)
+    target_id: Mapped[str] = mapped_column(String(160), index=True)
+    kind: Mapped[str] = mapped_column(String(30), index=True)
+
+
+class UnitMastery(TimestampMixin, Base):
+    __tablename__ = "unit_mastery"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=uid)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    unit_id: Mapped[str] = mapped_column(ForeignKey("university_units.id", ondelete="CASCADE"), index=True)
+    answers: Mapped[list] = mapped_column(JSON, default=list)
+    score: Mapped[float] = mapped_column(Float, default=0)
+    mastered: Mapped[bool] = mapped_column(Boolean, default=False)
+    __table_args__ = (UniqueConstraint("user_id", "unit_id"),)
+
+
 class Task(TimestampMixin, Base):
     __tablename__ = "tasks"
     id: Mapped[str] = mapped_column(String(120), primary_key=True)

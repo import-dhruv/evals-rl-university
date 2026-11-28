@@ -54,7 +54,7 @@ def health():
     return {"status": "ok", "environment": settings.environment, "worker_mode": settings.worker_mode}
 
 
-from .api import auth, curriculum, execution, experiments, evaluations, papers, progress, projects, tasks, visuals  # noqa: E402
+from .api import auth, curriculum, execution, experiments, evaluations, papers, progress, projects, tasks, university, visuals  # noqa: E402
 
 for router in (
     auth.router,
@@ -66,6 +66,7 @@ for router in (
     progress.router,
     projects.router,
     tasks.router,
+    university.router,
     visuals.router,
 ):
     app.include_router(router)

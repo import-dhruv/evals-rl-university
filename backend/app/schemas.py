@@ -133,6 +133,10 @@ class PreferenceRequest(BaseModel):
     seed: int = 0
 
 
+class AssessmentSubmission(BaseModel):
+    answers: list[str] = Field(min_length=1, max_length=20)
+
+
 class TaskUpdate(BaseModel):
     status: str = Field(default="todo", pattern="^(todo|in_progress|done|blocked)$")
     evidence: str = Field(default="", max_length=20_000)

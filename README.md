@@ -4,7 +4,7 @@ An interactive engineering university for AI evaluation, reinforcement learning,
 
 The platform is built around a single rule: **no mastery without evidence**. Passing hidden tests, storing reproducible experiments, writing technical explanations, and producing reproduction reports drive progress — not clicks.
 
-The curriculum contains **207 lessons across 19 modules**, covering every concept in the brief, including a **16-chapter First Principles track** that teaches the whole field from everyday examples with no assumed mathematics, plus a persistent **RL Engineer / RL Researcher Task Board** with 10,000 evidence-gated tasks. The UI is built with shadcn/ui components in a strict **white-and-black** monochrome palette (white primary, black secondary, grayscale-only charts), uses Geist fonts, and defaults to a white canvas with an optional dark inversion.
+The curriculum contains **207 lessons across 19 modules** plus a new structured **Research University** of deep learning units with full derivations, code, experiments and mastery assessments, covering every concept in the brief, including a **16-chapter First Principles track** that teaches the whole field from everyday examples with no assumed mathematics, plus a persistent **RL Engineer / RL Researcher Task Board** with 10,000 evidence-gated tasks. The UI is built with shadcn/ui components in a strict **white-and-black** monochrome palette (white primary, black secondary, grayscale-only charts), uses Geist fonts, and defaults to a white canvas with an optional dark inversion.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for system design and schema, [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md) for phased scope, and [DEVELOPMENT.md](DEVELOPMENT.md) for honest current status.
 
